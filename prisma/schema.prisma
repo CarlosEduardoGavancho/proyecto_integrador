@@ -1,0 +1,273 @@
+// ViajaGest - Esquema Prisma (Fase 1, base para Fase 2)
+// Base de datos: MySQL 8 (o MariaDB 10.5+) | ORM: Prisma
+//
+// Multi-tenant de esquema compartido: toda tabla de negocio lleva agenciaId.
+// El filtro por agenciaId se aplica de forma centralizada en la capa de acceso a datos.
+//
+// Reglas que Prisma no expresa y se validan en la capa de servicios:
+//  - Una agencia tiene como maximo una suscripcion ACTIVA (RN-04).
+//  - Los cupos ocupados salen de los pasajeros de reservas PENDIENTE y CONFIRMADA (RN-10).
+//  - Los pagos no se editan ni se eliminan (RN-14).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------- Enumeraciones
+
+enum Rol {
+  SUPER_ADMIN
+  ADMIN_AGENCIA
+  AGENTE
+}
+
+enum EstadoSuscripcion {
+  ACTIVA
+  VENCIDA
+  SUSPENDIDA
+}
+
+enum TipoDocumento {
+  DNI
+  CE
+  PASAPORTE
+}
+
+enum TipoPaquete {
+  NACIONAL
+  INTERNACIONAL
+}
+
+enum EstadoSalida {
+  ABIERTA
+  CERRADA
+}
+
+enum EstadoReserva {
+  PENDIENTE
+  CONFIRMADA
+  COMPLETADA
+  CANCELADA
+}
+
+enum MetodoPago {
+  EFECTIVO
+  TRANSFERENCIA
+  TARJETA
+  BILLETERA_DIGITAL
+}
+
+// ---------------------------------------------------------------- Modulo 1: Plataforma y suscripciones
+
+model Plan {
+  id             Int      @id @default(autoincrement())
+  nombre         String   @unique @db.VarChar(50)
+  precioMensual  Decimal  @db.Decimal(10, 2)
+  maxUsuarios    Int? // null = ilimitado
+  maxReservasMes Int? // null = ilimitado
+  maxPaquetes    Int? // null = ilimitado
+  activo         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  suscripciones Suscripcion[]
+
+  @@map("planes")
+}
+
+// Agencia = tenant
+model Agencia {
+  id        Int      @id @default(autoincrement())
+  nombre    String   @db.VarChar(120)
+  ruc       String   @unique @db.VarChar(11)
+  email     String   @db.VarChar(120)
+  telefono  String?  @db.VarChar(20)
+  activa    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  suscripciones Suscripcion[]
+  usuarios      Usuario[]
+  clientes      Cliente[]
+  paquetes      Paquete[]
+  salidas       Salida[]
+  reservas      Reserva[]
+  pasajeros     Pasajero[]
+  pagos         Pago[]
+
+  @@map("agencias")
+}
+
+model Suscripcion {
+  id          Int               @id @default(autoincrement())
+  agenciaId   Int
+  planId      Int
+  estado      EstadoSuscripcion @default(ACTIVA)
+  fechaInicio DateTime          @db.Date
+  fechaFin    DateTime          @db.Date
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  agencia Agencia @relation(fields: [agenciaId], references: [id], onDelete: Restrict)
+  plan    Plan    @relation(fields: [planId], references: [id], onDelete: Restrict)
+
+  @@index([agenciaId, estado])
+  @@map("suscripciones")
+}
+
+// ---------------------------------------------------------------- Modulo 2: Usuarios y seguridad
+
+model Usuario {
+  id           Int      @id @default(autoincrement())
+  agenciaId    Int? // null solo para SUPER_ADMIN
+  nombre       String   @db.VarChar(120)
+  email        String   @unique @db.VarChar(120)
+  passwordHash String   @db.VarChar(100)
+  rol          Rol
+  activo       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  agencia          Agencia?  @relation(fields: [agenciaId], references: [id], onDelete: Restrict)
+  reservasCreadas  Reserva[] @relation("ReservaCreadaPor")
+  pagosRegistrados Pago[]    @relation("PagoRegistradoPor")
+
+  @@index([agenciaId, rol])
+  @@map("usuarios")
+}
+
+// ---------------------------------------------------------------- Modulo 3: Clientes
+
+model Cliente {
+  id            Int           @id @default(autoincrement())
+  agenciaId     Int
+  tipoDocumento TipoDocumento @default(DNI)
+  documento     String        @db.VarChar(20)
+  nombres       String        @db.VarChar(80)
+  apellidos     String        @db.VarChar(80)
+  email         String?       @db.VarChar(120)
+  telefono      String?       @db.VarChar(20)
+  activo        Boolean       @default(true)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  agencia  Agencia   @relation(fields: [agenciaId], references: [id], onDelete: Restrict)
+  reservas Reserva[]
+
+  @@unique([agenciaId, documento])
+  @@index([agenciaId, apellidos])
+  @@map("clientes")
+}
+
+// ---------------------------------------------------------------- Modulo 4: Catalogo turistico
+
+model Paquete {
+  id            Int         @id @default(autoincrement())
+  agenciaId     Int
+  nombre        String      @db.VarChar(120)
+  destino       String      @db.VarChar(80)
+  descripcion   String?     @db.Text
+  tipo          TipoPaquete
+  duracionDias  Int
+  precioPersona Decimal     @db.Decimal(10, 2)
+  activo        Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  agencia Agencia  @relation(fields: [agenciaId], references: [id], onDelete: Restrict)
+  salidas Salida[]
+
+  @@index([agenciaId, destino])
+  @@map("paquetes")
+}
+
+model Salida {
+  id           Int          @id @default(autoincrement())
+  agenciaId    Int
+  paqueteId    Int
+  fechaSalida  DateTime     @db.Date
+  fechaRegreso DateTime     @db.Date
+  cupoTotal    Int
+  estado       EstadoSalida @default(ABIERTA)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  agencia  Agencia   @relation(fields: [agenciaId], references: [id], onDelete: Restrict)
+  paquete  Paquete   @relation(fields: [paqueteId], references: [id], onDelete: Restrict)
+  reservas Reserva[]
+
+  @@index([agenciaId, fechaSalida])
+  @@index([paqueteId])
+  @@map("salidas")
+}
+
+// ---------------------------------------------------------------- Modulo 5: Reservas y pagos
+
+model Reserva {
+  id            Int           @id @default(autoincrement())
+  agenciaId     Int
+  codigo        String        @db.VarChar(20) // RES-AAAA-NNNN
+  clienteId     Int
+  salidaId      Int
+  creadaPorId   Int
+  estado        EstadoReserva @default(PENDIENTE)
+  precioPersona Decimal       @db.Decimal(10, 2) // copiado del paquete al reservar (RN-11)
+  total         Decimal       @db.Decimal(10, 2)
+  observaciones String?       @db.Text
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  agencia   Agencia    @relation(fields: [agenciaId], references: [id], onDelete: Restrict)
+  cliente   Cliente    @relation(fields: [clienteId], references: [id], onDelete: Restrict)
+  salida    Salida     @relation(fields: [salidaId], references: [id], onDelete: Restrict)
+  creadaPor Usuario    @relation("ReservaCreadaPor", fields: [creadaPorId], references: [id], onDelete: Restrict)
+  pasajeros Pasajero[]
+  pagos     Pago[]
+
+  @@unique([agenciaId, codigo])
+  @@index([agenciaId, estado])
+  @@index([salidaId])
+  @@index([clienteId])
+  @@map("reservas")
+}
+
+model Pasajero {
+  id              Int           @id @default(autoincrement())
+  agenciaId       Int
+  reservaId       Int
+  tipoDocumento   TipoDocumento @default(DNI)
+  documento       String        @db.VarChar(20)
+  nombres         String        @db.VarChar(80)
+  apellidos       String        @db.VarChar(80)
+  fechaNacimiento DateTime?     @db.Date
+
+  agencia Agencia @relation(fields: [agenciaId], references: [id], onDelete: Restrict)
+  reserva Reserva @relation(fields: [reservaId], references: [id], onDelete: Cascade)
+
+  @@index([reservaId])
+  @@map("pasajeros")
+}
+
+model Pago {
+  id              Int        @id @default(autoincrement())
+  agenciaId       Int
+  reservaId       Int
+  registradoPorId Int
+  monto           Decimal    @db.Decimal(10, 2)
+  metodo          MetodoPago
+  referencia      String?    @db.VarChar(80)
+  fechaPago       DateTime   @default(now())
+  createdAt       DateTime   @default(now())
+
+  agencia       Agencia @relation(fields: [agenciaId], references: [id], onDelete: Restrict)
+  reserva       Reserva @relation(fields: [reservaId], references: [id], onDelete: Restrict)
+  registradoPor Usuario @relation("PagoRegistradoPor", fields: [registradoPorId], references: [id], onDelete: Restrict)
+
+  @@index([reservaId])
+  @@map("pagos")
+}
