@@ -1,6 +1,10 @@
-// Seed de desarrollo: deja la BD con datos coherentes de 2 agencias (idempotente: borra todo y reinicia AUTO_INCREMENT).
-// Usa solo el cliente base (sin forTenant), aborta en production y termina con una autocomprobación
-// de reglas: RN-10 (cupos), RN-11 (total = precio x pasajeros), RN-13 (adelanto), RN-15 (saldo 0), códigos RES.
+// Seed de desarrollo (Fase 3): deja la BD con 3 agencias (Andes Travel, Costa Tours y Selva Expediciones), sus
+// usuarios y datos coherentes. Idempotente: borra todo y reinicia los AUTO_INCREMENT, así que los ids son siempre
+// los mismos. Usa solo el cliente base (sin forTenant) y aborta en production.
+// Las contraseñas se hashean con bcryptjs a partir de SEED_PASSWORD (validada con passwordSchema); nunca se
+// imprimen la contraseña, los hashes ni JWT_SECRET.
+// Termina con una autocomprobación de reglas: RN-10 (cupos), RN-11 (total = precio x pasajeros), RN-13 (adelanto),
+// RN-15 (saldo 0), códigos RES consecutivos, una suscripción ACTIVA por agencia y RN-04 (Selva vencida por fecha).
 const env = require('../src/config/env');
 
 if (env.NODE_ENV === 'production') {
@@ -14,9 +18,16 @@ if (!env.SEED_PASSWORD) {
 
 const bcrypt = require('bcryptjs');
 const { prisma } = require('../src/config/prisma');
+const { passwordSchema } = require('../src/modules/auth/passwords');
 const { dec, sumar, montoAdelanto } = require('../src/utils/dinero');
 const { hoyISO, aFechaDB, anioActual } = require('../src/utils/fechas');
 const { ESTADOS_QUE_OCUPAN } = require('../src/modules/catalogo/cupos');
+
+// Mensaje genérico: nunca incluye el valor de SEED_PASSWORD.
+if (!passwordSchema.safeParse(env.SEED_PASSWORD).success) {
+  console.error('SEED_PASSWORD no cumple la política (de 8 a 72 caracteres, con letras y dígitos, máximo 72 bytes). Abortando.');
+  process.exit(1);
+}
 
 // ---------------------------------------------------------------- Utilidades de fecha (relativas a hoy)
 const HOY = hoyISO();
@@ -95,17 +106,17 @@ async function crearReserva({ agenciaId, codigo, cliente, salida, paquete, cread
 }
 
 async function poblar() {
-  const hash = bcrypt.hashSync(env.SEED_PASSWORD, 10);
+  // Un único hash para todos los usuarios del seed (costo = BCRYPT_ROUNDS, igual que en producción).
+  const hash = await bcrypt.hash(env.SEED_PASSWORD, env.BCRYPT_ROUNDS);
   const anio = anioActual();
   const codigo = (n) => `RES-${anio}-${String(n).padStart(4, '0')}`;
 
-  // ---- Planes
+  // ---- Planes (ids 1-3; el 1 es el Básico, que usa el registro público por defecto)
   const basico = await prisma.plan.create({ data: { nombre: 'Básico', precioMensual: '49.00', maxUsuarios: 3, maxReservasMes: 50, maxPaquetes: 10 } });
   const profesional = await prisma.plan.create({ data: { nombre: 'Profesional', precioMensual: '99.00', maxUsuarios: 10, maxReservasMes: 300, maxPaquetes: 50 } });
   await prisma.plan.create({ data: { nombre: 'Premium', precioMensual: '199.00', maxUsuarios: null, maxReservasMes: null, maxPaquetes: null } });
-  void basico;
 
-  // ---- Usuarios y agencias (los ids salen en este orden: 1 super, 2-4 Andes, 5 Costa)
+  // ---- Usuarios y agencias (los ids salen en este orden: 1 super, 2-4 Andes, 5 Costa, 6 Selva)
   await prisma.usuario.create({ data: { agenciaId: null, nombre: 'Super Administrador', email: 'superadmin@viajagest.pe', passwordHash: hash, rol: 'SUPER_ADMIN' } });
 
   const andes = await prisma.agencia.create({ data: { nombre: 'Andes Travel', ruc: '20123456789', email: 'contacto@andestravel.pe', telefono: '014567890' } });
@@ -147,9 +158,8 @@ async function poblar() {
   const s2 = await salida(p1, 45, 49, 12, 'ABIERTA');
   const s3 = await salida(p2, 20, 23, 4, 'ABIERTA'); // casi llena: 3 de 4
   const s4 = await salida(p3, 90, 96, 8, 'ABIERTA');
-  const s5 = await salida(p3, 30, 36, 6, 'CERRADA'); // cerrada futura
-  const s6 = await salida(p4, 60, 63, 10, 'ABIERTA'); // paquete inactivo
-  void s5; void s6;
+  await salida(p3, 30, 36, 6, 'CERRADA'); // cerrada futura
+  await salida(p4, 60, 63, 10, 'ABIERTA'); // paquete inactivo
 
   // ---- Andes: 8 reservas, códigos consecutivos en orden de creación
   const base = { agenciaId: andes.id };
@@ -178,6 +188,13 @@ async function poblar() {
   const sc = await prisma.salida.create({ data: { agenciaId: costa.id, paqueteId: pc.id, fechaSalida: fechaDB(25), fechaRegreso: fechaDB(27), cupoTotal: 15, estado: 'ABIERTA' } });
   // La numeración RES es independiente por agencia: Costa también empieza en 0001.
   await crearReserva({ agenciaId: costa.id, codigo: codigo(1), cliente: cc1, salida: sc, paquete: pc, creadaPorId: adminCosta.id, estado: 'PENDIENTE', cantidad: 2, diasCreada: -2 });
+
+  // ---- Selva Expediciones (id 3, usuario 6): suscripción ACTIVA del Básico ya vencida por fecha (RN-04).
+  // El admin puede iniciar sesión y leer, pero sus escrituras dan 403 SUSCRIPCION_NO_VIGENTE.
+  const selva = await prisma.agencia.create({ data: { nombre: 'Selva Expediciones', ruc: '20555555555', email: 'contacto@selvaexpediciones.pe', telefono: '065123456' } });
+  await prisma.suscripcion.create({ data: { agenciaId: selva.id, planId: basico.id, estado: 'ACTIVA', fechaInicio: fechaDB(-31), fechaFin: fechaDB(-1) } });
+  await prisma.usuario.create({ data: { agenciaId: selva.id, nombre: 'Elisa Montoya (Admin)', email: 'admin@selvaexpediciones.pe', passwordHash: hash, rol: 'ADMIN_AGENCIA' } });
+  await prisma.cliente.create({ data: { agenciaId: selva.id, tipoDocumento: 'DNI', documento: '46987512', nombres: 'Renzo', apellidos: 'Huamán Pinedo', email: 'renzo.huaman@example.com' } });
 }
 
 // ---------------------------------------------------------------- Autocomprobación
@@ -186,6 +203,14 @@ const verificar = (condicion, mensaje) => { if (!condicion) fallos.push(mensaje)
 
 async function autocomprobar() {
   const anio = anioActual();
+  const hoy = aFechaDB(HOY);
+  const agencias = await prisma.agencia.findMany({ orderBy: { id: 'asc' } });
+  const idDe = (nombre) => (agencias.find((a) => a.nombre === nombre) || { id: -1 }).id;
+  const ANDES = idDe('Andes Travel');
+  const COSTA = idDe('Costa Tours');
+  const SELVA = idDe('Selva Expediciones');
+  verificar(agencias.map((a) => a.id).join() === '1,2,3', 'Se esperaban 3 agencias con ids 1, 2 y 3 (Andes Travel, Costa Tours, Selva Expediciones)');
+
   const reservas = await prisma.reserva.findMany({
     orderBy: { id: 'asc' },
     include: { pasajeros: true, pagos: true, cliente: true, salida: { include: { paquete: true } } },
@@ -230,46 +255,59 @@ async function autocomprobar() {
   verificar(!!s3 && s3.reservas.filter((r) => ESTADOS_QUE_OCUPAN.includes(r.estado)).reduce((a, r) => a + r._count.pasajeros, 0) === 3, 'La salida de cupo 4 debería tener 3 ocupados');
 
   // Regla de fechas: salidas abiertas son futuras
-  const abiertasPasadas = await prisma.salida.count({ where: { estado: 'ABIERTA', fechaSalida: { lte: aFechaDB(HOY) } } });
+  const abiertasPasadas = await prisma.salida.count({ where: { estado: 'ABIERTA', fechaSalida: { lte: hoy } } });
   verificar(abiertasPasadas === 0, 'Hay salidas ABIERTAS con fecha pasada');
 
-  // Consultas de control sobre usuarios, suscripciones y unicidad
+  // Usuarios: 6 en total y ids fijos por correo
   const usuarios = await prisma.usuario.findMany({ orderBy: { id: 'asc' } });
-  verificar(usuarios.length === 5, `Se esperaban 5 usuarios y hay ${usuarios.length}`);
+  verificar(usuarios.length === 6, `Se esperaban 6 usuarios y hay ${usuarios.length}`);
   verificar(usuarios.filter((u) => u.agenciaId === null).every((u) => u.rol === 'SUPER_ADMIN'), 'Usuario sin agencia que no es SUPER_ADMIN');
-  verificar(usuarios[1] && usuarios[1].email === 'admin@andestravel.pe' && usuarios[2].id === 3 && usuarios[3].id === 4, 'Los ids de usuarios de Andes no son 2, 3, 4');
+  const esperados = {
+    'superadmin@viajagest.pe': 1, 'admin@andestravel.pe': 2, 'agente@andestravel.pe': 3,
+    'agente2@andestravel.pe': 4, 'admin@costatours.pe': 5, 'admin@selvaexpediciones.pe': 6,
+  };
+  for (const [email, id] of Object.entries(esperados)) {
+    verificar(usuarios.some((u) => u.id === id && u.email === email), `El usuario ${email} no tiene id ${id}`);
+  }
+
+  // Suscripciones: exactamente una ACTIVA por agencia, y la de Selva vencida por fecha (RN-04)
   const activas = await prisma.suscripcion.groupBy({ by: ['agenciaId'], where: { estado: 'ACTIVA' }, _count: { _all: true } });
-  verificar(activas.length === 2 && activas.every((a) => a._count._all === 1), 'Cada agencia debe tener exactamente 1 suscripción ACTIVA');
+  verificar(activas.length === 3 && activas.every((a) => a._count._all === 1), 'Cada agencia debe tener exactamente 1 suscripción ACTIVA');
+  const activaSelva = await prisma.suscripcion.findFirst({ where: { agenciaId: SELVA, estado: 'ACTIVA' } });
+  verificar(!!activaSelva && activaSelva.fechaFin < hoy, 'La suscripción ACTIVA de Selva debe estar vencida por fecha (RN-04)');
   verificar((await prisma.plan.count()) === 3, 'Se esperaban 3 planes');
-  const [cAndes, cCosta, pAndes] = await Promise.all([
-    prisma.cliente.count({ where: { agenciaId: usuarios[1].agenciaId } }),
-    prisma.cliente.count({ where: { agenciaId: usuarios[4].agenciaId } }),
-    prisma.paquete.count({ where: { agenciaId: usuarios[1].agenciaId } }),
+
+  // Conteos de clientes y paquetes por agencia
+  const cuenta = (modelo, agenciaId) => modelo.count({ where: { agenciaId } });
+  const [cAndes, cCosta, cSelva, pAndes, pCosta, pSelva] = await Promise.all([
+    cuenta(prisma.cliente, ANDES), cuenta(prisma.cliente, COSTA), cuenta(prisma.cliente, SELVA),
+    cuenta(prisma.paquete, ANDES), cuenta(prisma.paquete, COSTA), cuenta(prisma.paquete, SELVA),
   ]);
-  verificar(cAndes === 8 && cCosta === 2 && pAndes === 4, `Conteos inesperados (clientes Andes ${cAndes}, Costa ${cCosta}, paquetes Andes ${pAndes})`);
+  verificar(
+    cAndes === 8 && cCosta === 2 && cSelva === 1 && pAndes === 4 && pCosta === 1 && pSelva === 0,
+    `Conteos inesperados (clientes Andes ${cAndes}, Costa ${cCosta}, Selva ${cSelva}; paquetes Andes ${pAndes}, Costa ${pCosta}, Selva ${pSelva})`,
+  );
 
   if (fallos.length) {
     throw new Error(`Autocomprobación del seed fallida:\n - ${fallos.join('\n - ')}`);
   }
-  console.log('Autocomprobación OK: totales, cupos, adelantos, saldos y códigos consistentes.');
+  console.log('Autocomprobación OK: totales, cupos, adelantos, saldos, códigos y suscripciones consistentes.');
 }
 
-// ---------------------------------------------------------------- Salida por consola
-async function imprimirUsuarios() {
+// ---------------------------------------------------------------- Salida por consola (sin secretos)
+async function imprimirResumen() {
   const usuarios = await prisma.usuario.findMany({ orderBy: { id: 'asc' } });
-  console.log('\nUsuarios del seed (contraseña = SEED_PASSWORD):');
-  console.table(usuarios.map((u) => ({ id: u.id, email: u.email, rol: u.rol, agenciaId: u.agenciaId })));
-  console.log('Headers de ejemplo (contexto de desarrollo, Fase 2):');
-  for (const u of usuarios.filter((x) => x.rol !== 'SUPER_ADMIN')) {
-    console.log(`  ${u.email.padEnd(26)} -H "X-Agencia-Id: ${u.agenciaId}" -H "X-Usuario-Id: ${u.id}" -H "X-Rol: ${u.rol}"`);
-  }
+  console.log('\nUsuarios del seed (todos usan la contraseña de SEED_PASSWORD, que no se muestra):');
+  console.table(usuarios.map((u) => ({ id: u.id, email: u.email, rol: u.rol, agenciaId: u.agenciaId ?? '-' })));
+  console.log('Ejemplo de login (sustituye <SEED_PASSWORD> por tu valor):');
+  console.log('  POST /api/v1/auth/login  {"email":"admin@andestravel.pe","password":"<SEED_PASSWORD>"}');
 }
 
 async function main() {
   await limpiar();
   await poblar();
   await autocomprobar();
-  await imprimirUsuarios();
+  await imprimirResumen();
 }
 
 main()

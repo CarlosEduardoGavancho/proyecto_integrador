@@ -1,4 +1,6 @@
 // Pruebas unitarias de las reglas puras de reservas y pagos (RN-12 a RN-15). Sin BD.
+// @prisma/client simulado: aquí no existe el motor de Prisma (se declara en cada archivo, sin carpeta __mocks__).
+jest.mock('@prisma/client', () => require('./mocks/prismaClient'));
 const {
   TRANSICIONES, validarTransicion, validarAdelanto, validarSaldoCero, validarPago,
   calcularTotal, calcularSaldo, resumenFinanciero,

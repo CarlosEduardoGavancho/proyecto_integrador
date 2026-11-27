@@ -1,11 +1,13 @@
-// Servicio de reservas y pasajeros: cupos con bloqueo (RN-09/10), precio fijo (RN-11), estados (RN-12/13/15),
-// cancelación (RN-16), eliminación (RN-17), visibilidad por rol (RN-18) y código RES-AAAA-NNNN (RN-19).
+// Servicio de reservas y pasajeros: límite mensual del plan (RN-05), cupos con bloqueo (RN-09/10), precio fijo
+// (RN-11), estados (RN-12/13/15), cancelación (RN-16), eliminación (RN-17), visibilidad por rol (RN-18)
+// y código RES-AAAA-NNNN (RN-19).
 const { forTenant, Prisma } = require('../../config/prisma');
 const { NotFoundError, ForbiddenError, ConflictError } = require('../../utils/errores');
 const { paginar } = require('../../utils/paginacion');
 const { dec, sumar } = require('../../utils/dinero');
 const { aFechaDB, aISOFecha, anioActual, inicioDiaISO, finDiaISO } = require('../../utils/fechas');
 const { contarOcupados, bloquearSalida } = require('../catalogo/cupos');
+const { bloquearAgencia, verificarLimite } = require('../plataforma/limites');
 const {
   alcanceReservas, buscarReservaVisible, bloquearReserva, totalPagado, totalesPagadosPorReserva,
 } = require('./reservas.acceso');
@@ -142,7 +144,9 @@ async function crear(ctx, body) {
       });
     }
 
-    // FASE 3: RN-05 maxReservasMes
+    // RN-05: la agencia se bloquea DESPUÉS de la salida (orden salida -> agencia, ver plan 4.6).
+    await bloquearAgencia(tx, agenciaId);
+    await verificarLimite(tx, agenciaId, 'reservasMes');
     const codigo = await generarCodigo(tx, agenciaId);
     const reserva = await tx.reserva.create({
       data: {

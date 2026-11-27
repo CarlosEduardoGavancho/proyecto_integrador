@@ -4,6 +4,7 @@ const { api, headersDe, limpiarBD } = require('../helpers/http');
 const { crearEscenario } = require('../helpers/fixtures');
 const { prisma } = require('../../src/config/prisma');
 const { hoyISO, rangoMesActual } = require('../../src/utils/fechas');
+const matriz = require('../helpers/matriz');
 
 const BASE = '/api/v1';
 let esc;
@@ -40,7 +41,7 @@ afterAll(async () => {
   await prisma.$disconnect();
 });
 
-describe('recursos de B desde A responden 404', () => {
+describe('recursos de B desde A responden 404 (o 403 si el rol no tiene permiso)', () => {
   const casos = () => {
     const { cliente, paquete, salida } = esc.agB;
     const futura = sumarDias(hoyISO(), 90);
@@ -81,8 +82,15 @@ describe('recursos de B desde A responden 404', () => {
     for (const [nombre, metodo, ruta, body] of casos()) {
       const peticion = api[metodo](`${BASE}${ruta}`).set(headersDe(usuario));
       const res = body ? await peticion.send(body) : await peticion;
-      expect({ ruta: nombre, status: res.status }).toEqual({ ruta: nombre, status: 404 });
-      expect(res.body.error.code).toBe('NOT_FOUND');
+      // Si el rol del usuario no está permitido en la ruta (matriz), authorize responde 403 antes de buscar
+      // el recurso; en cualquier caso nada de B se revela ni se modifica.
+      const [m, patron] = nombre.split(' ');
+      const fila = matriz.find((f) => f.metodo === m.toLowerCase() && f.ruta === patron);
+      const rolUsuario = quien === 'admin' ? 'ADMIN_AGENCIA' : 'AGENTE';
+      const permitido = !fila || fila.roles.includes(rolUsuario);
+      const esperado = permitido ? 404 : 403;
+      expect({ ruta: nombre, status: res.status }).toEqual({ ruta: nombre, status: esperado });
+      expect(res.body.error.code).toBe(permitido ? 'NOT_FOUND' : 'FORBIDDEN');
     }
   });
 

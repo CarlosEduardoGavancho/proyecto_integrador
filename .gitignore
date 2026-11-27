@@ -1,22 +1,10 @@
 # Dependencias
 node_modules/
 
-# Variables de entorno (las plantillas .example sí se suben)
+# Variables de entorno: nunca se suben (salvo la plantilla)
 .env
 .env.*
 !.env.example
-!.env.test.example
 
-# Reportes y compilados
+# Reportes de cobertura
 coverage/
-dist/
-build/
-
-# Registros
-*.log
-npm-debug.log*
-
-# Sistema operativo y editores
-.DS_Store
-Thumbs.db
-.idea/

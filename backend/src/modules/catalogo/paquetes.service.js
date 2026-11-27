@@ -1,7 +1,9 @@
-// Lógica de paquetes turísticos: CRUD con filtros. Cubre RN-06 (vía Zod) y RN-17 (no borrar con reservas).
+// Lógica de paquetes turísticos: CRUD con filtros. Cubre RN-05 (límite de paquetes activos), RN-06 (vía Zod)
+// y RN-17 (no borrar con reservas).
 const { forTenant } = require('../../config/prisma');
 const { NotFoundError, ConflictError } = require('../../utils/errores');
 const { paginar } = require('../../utils/paginacion');
+const { bloquearAgencia, verificarLimite } = require('../plataforma/limites');
 
 const ORDEN = [{ nombre: 'asc' }, { id: 'asc' }];
 
@@ -37,19 +39,35 @@ async function obtener(ctx, id) {
   return paquete;
 }
 
-// FASE 3: authorize('ADMIN_AGENCIA')
+// RN-05: un paquete que nace activo cuenta contra maxPaquetes (agencia bloqueada en la misma transacción).
 async function crear(ctx, datos) {
-  return forTenant(ctx.agenciaId).paquete.create({ data: datos });
+  const { agenciaId } = ctx;
+  return forTenant(agenciaId).$transaction(async (tx) => {
+    if (datos.activo !== false) {
+      await bloquearAgencia(tx, agenciaId);
+      await verificarLimite(tx, agenciaId, 'paquetes');
+    }
+    return tx.paquete.create({ data: datos });
+  });
 }
 
-// FASE 3: authorize('ADMIN_AGENCIA')
+// RN-05: solo la reactivación (inactivo -> activo) consume cupo del plan; el resto de ediciones no cambia.
 async function actualizar(ctx, id, datos) {
-  const db = forTenant(ctx.agenciaId);
-  await obtener(ctx, id);
-  return db.paquete.update({ where: { id }, data: datos });
+  const { agenciaId } = ctx;
+  const db = forTenant(agenciaId);
+  if (datos.activo !== true) {
+    await obtener(ctx, id);
+    return db.paquete.update({ where: { id }, data: datos });
+  }
+  return db.$transaction(async (tx) => {
+    await bloquearAgencia(tx, agenciaId);
+    const actual = await tx.paquete.findFirst({ where: { id } });
+    if (!actual) throw new NotFoundError('Paquete no encontrado'); // 404 primero
+    if (!actual.activo) await verificarLimite(tx, agenciaId, 'paquetes');
+    return tx.paquete.update({ where: { id }, data: datos });
+  });
 }
 
-// FASE 3: authorize('ADMIN_AGENCIA')
 // RN-17: con salidas que tengan reservas -> 409; si no, borra salidas y paquete en una transacción.
 async function eliminar(ctx, id) {
   const db = forTenant(ctx.agenciaId);

@@ -13,13 +13,23 @@ const sumarDias = (iso, dias) => {
   return d.toISOString().slice(0, 10);
 };
 
-const hashPrueba = bcrypt.hashSync('Prueba1234!', 4);
+// Contraseña común de todos los usuarios de prueba (cumple la política de passwordSchema).
+const PASSWORD_PRUEBA = 'Prueba1234!';
+const hashPrueba = bcrypt.hashSync(PASSWORD_PRUEBA, 4);
 
 const asegurarPlan = () =>
   prisma.plan.upsert({
     where: { nombre: 'Profesional' },
     update: {},
     create: { nombre: 'Profesional', precioMensual: '99.00', maxUsuarios: 10, maxReservasMes: 300, maxPaquetes: 50 },
+  });
+
+// Plan Básico (el de PLAN_REGISTRO) para el registro público; límites bajos para probar RN-05.
+const asegurarPlanBasico = () =>
+  prisma.plan.upsert({
+    where: { nombre: 'Básico' },
+    update: {},
+    create: { nombre: 'Básico', precioMensual: '49.00', maxUsuarios: 3, maxReservasMes: 50, maxPaquetes: 10 },
   });
 
 async function crearAgencia({ sufijo, nombre, ruc, plan }) {
@@ -79,7 +89,8 @@ async function crearAgencia({ sufijo, nombre, ruc, plan }) {
   return { agencia, admin, cliente, paquete, salida, crearUsuario };
 }
 
-// Crea el escenario completo. Llamar después de limpiarBD().
+// Crea el escenario completo. Llamar después de limpiarBD(). Devuelve { superAdmin, agA, agB }.
+// El SUPER_ADMIN y el plan Básico se crean al final para no alterar los ids de lo que ya usaban las pruebas.
 async function crearEscenario() {
   const plan = await asegurarPlan();
 
@@ -91,10 +102,21 @@ async function crearEscenario() {
 
   const { agencia: agenciaA, admin: adminA, cliente: clienteA, paquete: paqueteA, salida: salidaA } = a;
   const { agencia: agenciaB, admin: adminB, cliente: clienteB, paquete: paqueteB, salida: salidaB } = b;
+  await asegurarPlanBasico();
+  const superAdmin = await prisma.usuario.create({
+    data: {
+      agenciaId: null,
+      nombre: 'Super',
+      email: 'super.admin@test.local',
+      passwordHash: hashPrueba,
+      rol: 'SUPER_ADMIN',
+    },
+  });
   return {
+    superAdmin,
     agA: { agencia: agenciaA, admin: adminA, agente, agente2, cliente: clienteA, paquete: paqueteA, salida: salidaA },
     agB: { agencia: agenciaB, admin: adminB, cliente: clienteB, paquete: paqueteB, salida: salidaB },
   };
 }
 
-module.exports = { crearEscenario, DOCUMENTO_COMUN };
+module.exports = { crearEscenario, DOCUMENTO_COMUN, PASSWORD_PRUEBA };

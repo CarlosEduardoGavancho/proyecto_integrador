@@ -1,4 +1,6 @@
 // Pruebas unitarias de aritmética monetaria (Decimal, nunca number). Sin BD.
+// @prisma/client simulado: aquí no existe el motor de Prisma (se declara en cada archivo, sin carpeta __mocks__).
+jest.mock('@prisma/client', () => require('./mocks/prismaClient'));
 const { Prisma } = require('@prisma/client');
 const { dec, sumar, redondear, montoAdelanto, ADELANTO_MINIMO_PCT } = require('../../src/utils/dinero');
 // Importar la config aplica Prisma.Decimal.prototype.toJSON (montos como "1500.00").

@@ -22,10 +22,12 @@ const TRANSACCION = {
   isolationLevel: 'ReadCommitted',
 };
 
-// Cliente base: solo para seed, devContext y fixtures de tests. Los servicios NO lo usan.
+// Cliente base: lo usan authenticate, el login/registro (auth), los módulos de plataforma (SUPER_ADMIN, sin
+// tenant), la verificación de suscripción, el seed y los fixtures de tests. Los servicios de negocio de la
+// agencia NO lo usan: operan siempre con forTenant(ctx.agenciaId).
 const prisma = new PrismaClient({ transactionOptions: TRANSACCION });
 
-const MODELOS_TENANT = ['Cliente', 'Paquete', 'Salida', 'Reserva', 'Pasajero', 'Pago'];
+const MODELOS_TENANT = ['Cliente', 'Paquete', 'Salida', 'Reserva', 'Pasajero', 'Pago', 'Usuario'];
 
 const CON_WHERE = new Set([
   'findUnique', 'findUniqueOrThrow', 'findFirst', 'findFirstOrThrow', 'findMany',

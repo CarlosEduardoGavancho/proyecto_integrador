@@ -1,4 +1,4 @@
-// Jerarquía de errores de aplicación; el errorHandler los convierte en { error: { code, message, details? } }.
+// Jerarquía de errores de aplicación (Fase 3: code opcional en 401/403 y TooManyRequestsError); el errorHandler los convierte en { error: { code, message, details? } }.
 class AppError extends Error {
   constructor(status, code, message, details) {
     super(message);
@@ -16,20 +16,27 @@ class BadRequestError extends AppError {
 }
 
 class UnauthorizedError extends AppError {
-  constructor(message = 'No autenticado') {
-    super(401, 'UNAUTHENTICATED', message);
+  constructor(message = 'No autenticado', code = 'UNAUTHENTICATED') {
+    super(401, code, message);
   }
 }
 
 class ForbiddenError extends AppError {
-  constructor(message = 'No tiene permisos para esta acción') {
-    super(403, 'FORBIDDEN', message);
+  constructor(message = 'No tiene permisos para esta acción', code = 'FORBIDDEN') {
+    super(403, code, message);
   }
 }
 
 class NotFoundError extends AppError {
   constructor(message = 'Recurso no encontrado') {
     super(404, 'NOT_FOUND', message);
+  }
+}
+
+// 429: límite de intentos en login y registro público (D7).
+class TooManyRequestsError extends AppError {
+  constructor(message = 'Demasiadas solicitudes; intente más tarde') {
+    super(429, 'DEMASIADAS_SOLICITUDES', message);
   }
 }
 
@@ -48,5 +55,5 @@ class ValidationError extends AppError {
 
 module.exports = {
   AppError, BadRequestError, UnauthorizedError, ForbiddenError,
-  NotFoundError, ConflictError, ValidationError,
+  NotFoundError, ConflictError, ValidationError, TooManyRequestsError,
 };

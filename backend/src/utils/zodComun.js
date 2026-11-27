@@ -1,4 +1,4 @@
-// Esquemas Zod reutilizables (paginación, id, booleanos de query, fechas y dinero).
+// Esquemas Zod reutilizables (paginación, id, booleanos de query, fechas, dinero, email, RUC y teléfono).
 const { z } = require('zod');
 
 const paginacionQuery = z.object({
@@ -34,4 +34,14 @@ const dineroSchema = z
       .refine((s) => !/^0+(\.0+)?$/.test(s), 'El monto debe ser mayor que 0'),
   );
 
-module.exports = { INT4_MAX, idEntero, paginacionQuery, idParam, queryBoolean, fechaSchema, dineroSchema };
+// RN-02: el email se normaliza (trim + minúsculas) antes de validar y de guardar.
+const emailSchema = z.string().trim().toLowerCase().email('Email inválido').max(120);
+
+const rucSchema = z.string().trim().regex(/^\d{11}$/, 'El RUC debe tener 11 dígitos');
+
+const telefonoSchema = z.string().trim().max(20).nullable().optional();
+
+module.exports = {
+  INT4_MAX, idEntero, paginacionQuery, idParam, queryBoolean, fechaSchema, dineroSchema,
+  emailSchema, rucSchema, telefonoSchema,
+};

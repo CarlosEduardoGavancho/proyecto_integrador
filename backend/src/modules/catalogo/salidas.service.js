@@ -67,7 +67,6 @@ async function obtener(ctx, id) {
   return dto((await conDisponibilidad(db, [salida]))[0]);
 }
 
-// FASE 3: authorize('ADMIN_AGENCIA')
 async function crear(ctx, paqueteId, datos) {
   const db = forTenant(ctx.agenciaId);
   const paquete = await db.paquete.findFirst({ where: { id: paqueteId }, select: { id: true } });
@@ -85,7 +84,6 @@ async function crear(ctx, paqueteId, datos) {
   return obtener(ctx, salida.id);
 }
 
-// FASE 3: authorize('ADMIN_AGENCIA')
 async function actualizar(ctx, id, datos) {
   const db = forTenant(ctx.agenciaId);
   await db.$transaction(async (tx) => {
@@ -116,7 +114,6 @@ async function actualizar(ctx, id, datos) {
   return obtener(ctx, id);
 }
 
-// FASE 3: authorize('ADMIN_AGENCIA')
 async function eliminar(ctx, id) {
   const db = forTenant(ctx.agenciaId);
   await db.$transaction(async (tx) => {
