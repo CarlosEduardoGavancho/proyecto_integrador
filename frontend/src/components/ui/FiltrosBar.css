@@ -1,0 +1,13 @@
+.vg-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--vg-e-3) var(--vg-e-4);
+  margin-bottom: var(--vg-e-4);
+}
+.vg-filtros > .vg-field { min-width: 150px; }
+.vg-filtros__limpiar { align-self: flex-end; margin-bottom: 3px; }
+@media (max-width: 719px) {
+  .vg-filtros { flex-direction: column; align-items: stretch; }
+  .vg-filtros > .vg-field { min-width: 0; }
+}

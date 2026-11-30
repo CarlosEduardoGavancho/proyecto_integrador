@@ -1,0 +1,43 @@
+/* Mi perfil (prefijo per-). */
+.per-pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--vg-e-6);
+  align-items: start;
+}
+.per-panel {
+  background: var(--vg-superficie);
+  border: 1px solid var(--vg-borde);
+  border-radius: var(--vg-r-panel);
+  padding: var(--vg-e-5) var(--vg-e-6) var(--vg-e-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--vg-e-4);
+  min-width: 0;
+}
+.per-ayuda { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); margin-top: calc(var(--vg-e-2) * -1); }
+
+.per-datos { margin: 0; display: flex; flex-direction: column; }
+.per-dato {
+  display: grid;
+  grid-template-columns: minmax(80px, 30%) minmax(0, 1fr);
+  gap: var(--vg-e-3);
+  align-items: center;
+  padding: var(--vg-e-3) 0;
+  border-bottom: 1px solid var(--vg-borde);
+}
+.per-dato:last-child { border-bottom: 0; padding-bottom: 0; }
+.per-dato dt { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); }
+.per-dato dd { margin: 0; font-weight: var(--vg-peso-medio); overflow-wrap: anywhere; }
+
+.per-formulario { display: flex; flex-direction: column; gap: var(--vg-e-4); max-width: 420px; }
+.per-acciones { display: flex; padding-top: var(--vg-e-1); }
+
+@media (max-width: 1023px) {
+  .per-pagina { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 719px) {
+  .per-panel { padding: var(--vg-e-4) var(--vg-e-4) var(--vg-e-5); }
+  .per-formulario { max-width: none; }
+  .per-acciones .vg-btn { width: 100%; }
+}

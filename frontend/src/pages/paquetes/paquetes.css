@@ -1,0 +1,46 @@
+/* Paquetes: lista, detalle y formulario. Solo variables de tokens.css. */
+
+.paq-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-e-1); margin-left: calc(var(--vg-e-2) * -1); }
+.vg-btn.paq-accion--peligro { color: var(--vg-peligro); }
+.vg-btn.paq-accion--peligro:hover:not(:disabled) { background: var(--vg-peligro-fondo); color: var(--vg-peligro); }
+
+.paq-tenue { color: var(--vg-tinta-3); }
+
+/* Filtros */
+.paq-filtros-precio { display: flex; gap: var(--vg-e-3); align-items: flex-start; }
+.paq-filtro-busqueda { flex: 1 1 240px; max-width: 360px; }
+.paq-filtro-corto { width: 170px; }
+.paq-filtro-precio { width: 130px; min-width: 0; }
+
+/* Detalle */
+.paq-detalle { display: grid; gap: var(--vg-e-6); }
+.paq-panel {
+  background: var(--vg-superficie);
+  border: 1px solid var(--vg-borde);
+  border-radius: var(--vg-r-panel);
+  padding: var(--vg-e-5) var(--vg-e-6);
+}
+.paq-panel__cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--vg-e-3) var(--vg-e-4); margin-bottom: var(--vg-e-4); }
+.paq-panel__acciones { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--vg-e-3); }
+.paq-nota { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); margin-top: var(--vg-e-3); max-width: 70ch; }
+
+.paq-ficha { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--vg-e-4) var(--vg-e-6); margin: 0; }
+.paq-ficha__dato { min-width: 0; }
+.paq-ficha dt { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); margin-bottom: 2px; }
+.paq-ficha dd { margin: 0; overflow-wrap: anywhere; }
+.paq-ficha__precio { font-size: var(--vg-texto-lg); font-weight: var(--vg-peso-semi); font-variant-numeric: tabular-nums; }
+.paq-descripcion { margin-top: var(--vg-e-5); padding-top: var(--vg-e-4); border-top: 1px solid var(--vg-borde); max-width: 75ch; white-space: pre-line; }
+.paq-filtro-estado-salidas { width: 160px; }
+
+/* Formulario */
+.paq-form { display: grid; gap: var(--vg-e-4); }
+.paq-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vg-e-4); }
+
+@media (max-width: 719px) {
+  .paq-panel { padding: var(--vg-e-4); }
+  .paq-form__grid { grid-template-columns: 1fr; }
+  .paq-filtros-precio { width: 100%; }
+  .paq-filtro-busqueda, .paq-filtro-corto, .paq-filtro-estado-salidas { width: 100%; max-width: none; flex-basis: auto; }
+  .paq-filtro-precio { flex: 1 1 0; width: auto; }
+  .paq-acciones { margin-left: 0; }
+}

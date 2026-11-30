@@ -1,0 +1,58 @@
+.vg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vg-e-2);
+  min-height: var(--vg-control-alto);
+  padding: 0 var(--vg-e-4);
+  border: 1px solid transparent;
+  border-radius: var(--vg-r-control);
+  font-family: inherit;
+  font-size: var(--vg-texto-md);
+  font-weight: var(--vg-peso-medio);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--vg-transicion), border-color var(--vg-transicion), color var(--vg-transicion), transform var(--vg-transicion);
+}
+.vg-btn:active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(1px); }
+.vg-btn--sm { min-height: 30px; padding: 0 var(--vg-e-3); font-size: var(--vg-texto-sm); }
+
+.vg-btn--primario { background: var(--vg-lago); color: var(--vg-superficie); }
+.vg-btn--primario:hover:not(:disabled) { background: var(--vg-lago-hover); color: var(--vg-superficie); }
+
+.vg-btn--secundario { background: var(--vg-superficie); color: var(--vg-tinta); border-color: var(--vg-borde-fuerte); }
+.vg-btn--secundario:hover:not(:disabled) { background: var(--vg-superficie-2); border-color: var(--vg-tinta-3); color: var(--vg-tinta); }
+
+.vg-btn--peligro { background: var(--vg-peligro); color: var(--vg-superficie); }
+.vg-btn--peligro:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--vg-peligro), var(--vg-tinta) 30%);
+  color: var(--vg-superficie);
+}
+
+.vg-btn--fantasma { background: transparent; color: var(--vg-lago); }
+.vg-btn--fantasma:hover:not(:disabled) { background: var(--vg-lago-suave); color: var(--vg-lago-hover); }
+
+.vg-btn:disabled,
+.vg-btn--inhabilitado {
+  cursor: not-allowed;
+  background: var(--vg-neutro-fondo);
+  border-color: var(--vg-neutro-borde);
+  color: var(--vg-tinta-3);
+}
+.vg-btn--fantasma:disabled { background: transparent; border-color: transparent; }
+.vg-btn[aria-busy="true"]:disabled { cursor: progress; }
+.vg-btn[aria-busy="true"].vg-btn--primario:disabled { background: var(--vg-lago); border-color: var(--vg-lago); color: var(--vg-superficie); opacity: 0.85; }
+.vg-btn[aria-busy="true"].vg-btn--peligro:disabled { background: var(--vg-peligro); border-color: var(--vg-peligro); color: var(--vg-superficie); opacity: 0.85; }
+
+.vg-btn__rueda {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--vg-r-pildora);
+  animation: vg-giro 700ms linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .vg-btn__rueda { animation-duration: 2.4s; } }

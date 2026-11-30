@@ -1,0 +1,75 @@
+:root {
+  /* Color base */
+  --vg-piedra: #F2F4F3;        /* fondo de la app */
+  --vg-superficie: #FFFFFF;     /* paneles, tablas, modales */
+  --vg-superficie-2: #F7F9F8;   /* cabecera de tabla, filas hover */
+  --vg-borde: #D6DCD9;          /* bordes de 1 px */
+  --vg-borde-fuerte: #AEB8B4;   /* bordes de inputs */
+  --vg-tinta: #1B2630;          /* texto principal (contraste 15:1 sobre blanco) */
+  --vg-tinta-2: #4A5863;        /* texto secundario (7.3:1) */
+  --vg-tinta-3: #66737D;        /* ayudas y placeholders (4.8:1) */
+
+  /* Marca */
+  --vg-lago: #1D5C73;           /* primario: botones, enlaces, foco (7.4:1) */
+  --vg-lago-hover: #164A5D;
+  --vg-lago-suave: #E3EEF2;     /* fondos seleccionados */
+  --vg-lago-profundo: #12303C;  /* menú lateral */
+  --vg-lago-profundo-2: #1C4352;/* hover/activo en menú */
+  --vg-sobre-oscuro: #E6EEF1;   /* texto en menú lateral (12:1 sobre lago profundo) */
+  --vg-cochinilla: #9B1D5A;     /* acento de marca: franja, indicador activo */
+  --vg-maiz: #E0A526;           /* solo en la franja awayu */
+  --vg-muna: #3F7D4E;           /* solo en la franja awayu */
+
+  /* Semánticos (texto / fondo / borde) */
+  --vg-exito: #2E6B3E;   --vg-exito-fondo: #E5F1E8;   --vg-exito-borde: #A9CDB3;
+  --vg-aviso: #8A5A00;   --vg-aviso-fondo: #FBF1DC;   --vg-aviso-borde: #E9C987;
+  --vg-peligro: #B42318; --vg-peligro-fondo: #FDECEA; --vg-peligro-borde: #F1B2AC;
+  --vg-info: #1D5C73;    --vg-info-fondo: #E3EEF2;    --vg-info-borde: #A7C6D2;
+  --vg-neutro: #4A5863;  --vg-neutro-fondo: #ECEFEE;  --vg-neutro-borde: #C9D0CD;
+
+  /* Foco */
+  --vg-foco: #1D5C73;
+  --vg-foco-oscuro: #F2C14E;    /* foco sobre el menú oscuro */
+  --vg-anillo: 0 0 0 2px var(--vg-superficie), 0 0 0 4px var(--vg-foco);
+
+  /* Franja awayu (6 px) */
+  --vg-awayu: repeating-linear-gradient(90deg,
+    var(--vg-cochinilla) 0 18px, var(--vg-maiz) 18px 24px, var(--vg-lago) 24px 42px,
+    var(--vg-muna) 42px 48px, var(--vg-piedra) 48px 51px);
+
+  /* Tipografía */
+  --vg-fuente: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --vg-texto-xs: 0.75rem;   /* 12 px: notas de pie */
+  --vg-texto-sm: 0.8125rem; /* 13 px: ayudas, badges, celdas secundarias */
+  --vg-texto-md: 0.9375rem; /* 15 px: cuerpo (html font-size 100 %) */
+  --vg-texto-lg: 1.0625rem; /* 17 px: títulos de panel */
+  --vg-texto-xl: 1.25rem;   /* 20 px: títulos de modal */
+  --vg-texto-2xl: 1.5rem;   /* 24 px: título de página */
+  --vg-texto-3xl: 1.875rem; /* 30 px: cifras de StatCard */
+  --vg-alto-linea: 1.5;
+  --vg-alto-linea-titulo: 1.2;
+  --vg-peso-normal: 400; --vg-peso-medio: 500; --vg-peso-semi: 600; --vg-peso-fuerte: 700;
+
+  /* Espaciado (base 4 px) */
+  --vg-e-1: 4px; --vg-e-2: 8px; --vg-e-3: 12px; --vg-e-4: 16px; --vg-e-5: 20px;
+  --vg-e-6: 24px; --vg-e-8: 32px; --vg-e-10: 40px; --vg-e-12: 48px; --vg-e-16: 64px;
+
+  /* Radios */
+  --vg-r-control: 4px; --vg-r-panel: 8px; --vg-r-pildora: 999px;
+
+  /* Sombras (solo flotantes) */
+  --vg-sombra-flotante: 0 12px 32px rgba(18, 48, 60, 0.18), 0 2px 6px rgba(18, 48, 60, 0.08);
+  --vg-sombra-menu: 0 6px 18px rgba(18, 48, 60, 0.14);
+
+  /* Velos (fondos translúcidos de modal, menú móvil y recarga de tabla) */
+  --vg-velo-oscuro: rgba(18, 48, 60, 0.5);
+  --vg-velo-claro: rgba(255, 255, 255, 0.6);
+
+  /* Medidas de layout */
+  --vg-sidebar: 240px; --vg-topbar: 56px; --vg-contenido-max: 1200px;
+  --vg-control-alto: 36px; --vg-fila-alto: 44px;
+
+  /* Movimiento */
+  --vg-transicion: 120ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) { :root { --vg-transicion: 0ms; } }

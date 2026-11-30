@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: 2225c41c-c6a8-4999-8afb-424e1280f6c8
+
+localResources:
+  collections:
+    - ../backend/postman/evidencia-4.postman_collection.json
+    - ../backend/postman/ViajaGest.postman_collection.json
+  environments:
+    - ../backend/postman/evidencia-4.postman_environment.json
+    - ../backend/postman/ViajaGest.local.postman_environment.json

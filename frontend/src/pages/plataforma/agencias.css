@@ -1,0 +1,79 @@
+/* Agencias de la plataforma: lista, alta, detalle y suscripciones (prefijo age-). */
+.age-fecha-fin { font-variant-numeric: tabular-nums; }
+.age-sin-dato { color: var(--vg-tinta-3); }
+
+/* Paneles del detalle */
+.age-pagina { display: flex; flex-direction: column; gap: var(--vg-e-6); }
+.age-panel {
+  background: var(--vg-superficie);
+  border: 1px solid var(--vg-borde);
+  border-radius: var(--vg-r-panel);
+  padding: var(--vg-e-5) var(--vg-e-6) var(--vg-e-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--vg-e-4);
+  min-width: 0;
+}
+.age-panel__cabecera { display: flex; align-items: center; justify-content: space-between; gap: var(--vg-e-3); flex-wrap: wrap; }
+.age-vacio-linea { color: var(--vg-tinta-2); }
+
+.age-datos { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--vg-e-4) var(--vg-e-6); }
+.age-dato { min-width: 0; }
+.age-dato dt { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); }
+.age-dato dd { margin: 2px 0 0; font-weight: var(--vg-peso-medio); overflow-wrap: anywhere; }
+
+/* Asignar o renovar plan */
+.age-asignar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vg-e-3);
+  padding-top: var(--vg-e-5);
+  border-top: 1px solid var(--vg-borde);
+}
+.age-nota { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); max-width: 64ch; }
+.age-asignar__campos {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  gap: var(--vg-e-4);
+  align-items: start;
+}
+.age-asignar__boton { margin-top: 26px; }
+
+/* Formularios (alta y modal de edición) */
+.age-formulario { display: flex; flex-direction: column; gap: var(--vg-e-4); }
+.age-formulario--ancho { max-width: 760px; gap: var(--vg-e-6); }
+.age-grupo {
+  margin: 0;
+  min-width: 0;
+  background: var(--vg-superficie);
+  border: 1px solid var(--vg-borde);
+  border-radius: var(--vg-r-panel);
+  padding: var(--vg-e-2) var(--vg-e-6) var(--vg-e-6);
+}
+.age-grupo__titulo { padding: 0 var(--vg-e-2); margin-left: calc(var(--vg-e-2) * -1); font-size: var(--vg-texto-lg); font-weight: var(--vg-peso-semi); }
+.age-rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vg-e-4); margin-top: var(--vg-e-2); }
+.age-limites {
+  margin: var(--vg-e-4) 0 0;
+  padding: var(--vg-e-3) var(--vg-e-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vg-e-2) var(--vg-e-8);
+  background: var(--vg-superficie-2);
+  border-radius: var(--vg-r-control);
+}
+.age-limites dt { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); }
+.age-limites dd { margin: 0; font-weight: var(--vg-peso-semi); font-variant-numeric: tabular-nums; }
+.age-acciones { display: flex; justify-content: flex-end; gap: var(--vg-e-3); }
+
+@media (max-width: 1023px) {
+  .age-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 719px) {
+  .age-panel { padding: var(--vg-e-4) var(--vg-e-4) var(--vg-e-5); }
+  .age-datos, .age-rejilla { grid-template-columns: minmax(0, 1fr); }
+  .age-asignar__campos { grid-template-columns: minmax(0, 1fr); }
+  .age-asignar__boton { margin-top: 0; width: 100%; }
+  .age-grupo { padding: var(--vg-e-2) var(--vg-e-4) var(--vg-e-4); }
+  .age-acciones { flex-direction: column-reverse; }
+  .age-acciones .vg-btn { width: 100%; justify-content: center; }
+}

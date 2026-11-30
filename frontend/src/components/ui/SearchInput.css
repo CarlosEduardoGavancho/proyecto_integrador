@@ -1,0 +1,22 @@
+.vg-busqueda { display: flex; flex-direction: column; gap: 6px; min-width: 220px; flex: 1 1 260px; max-width: 420px; }
+.vg-busqueda__etiqueta { font-size: var(--vg-texto-sm); font-weight: var(--vg-peso-medio); }
+.vg-busqueda__caja { position: relative; display: flex; align-items: center; }
+.vg-busqueda__lupa { position: absolute; left: 10px; z-index: 1; color: var(--vg-tinta-3); pointer-events: none; }
+/* Más específico que .vg-control (Field.css), que puede cargarse después y anular el relleno. */
+.vg-busqueda__caja .vg-busqueda__campo { padding-left: 32px; padding-right: 34px; }
+.vg-busqueda__campo::-webkit-search-cancel-button { display: none; }
+.vg-busqueda__limpiar {
+  position: absolute;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--vg-r-control);
+  background: transparent;
+  color: var(--vg-tinta-2);
+  cursor: pointer;
+}
+.vg-busqueda__limpiar:hover { background: var(--vg-neutro-fondo); color: var(--vg-tinta); }
+@media (max-width: 719px) { .vg-busqueda { max-width: none; flex-basis: 100%; } }

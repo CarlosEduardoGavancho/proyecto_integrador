@@ -1,0 +1,40 @@
+/* Salidas: lista, tabla compartida con el detalle de paquete y formulario. Solo variables de tokens.css. */
+
+.sal-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-e-1); margin-left: calc(var(--vg-e-2) * -1); }
+.vg-btn.sal-accion--peligro { color: var(--vg-peligro); }
+.vg-btn.sal-accion--peligro:hover:not(:disabled) { background: var(--vg-peligro-fondo); color: var(--vg-peligro); }
+
+.sal-fecha { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Cupo: barra con lo ocupado y, debajo, lo que queda */
+.sal-cupo { display: flex; flex-direction: column; gap: 2px; min-width: 150px; }
+.sal-cupo__libres { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); font-variant-numeric: tabular-nums; }
+.sal-cupo__libres--agotado { color: var(--vg-peligro); font-weight: var(--vg-peso-medio); }
+
+/* Filtros */
+.sal-filtro-corto { width: 160px; }
+.sal-filtro-paquete { width: 240px; }
+.sal-filtro-fecha { width: 160px; }
+
+/* Formulario */
+.sal-form { display: grid; gap: var(--vg-e-4); }
+.sal-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vg-e-4); }
+.sal-form__contexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--vg-e-3) var(--vg-e-4);
+  background: var(--vg-superficie-2);
+  border: 1px solid var(--vg-borde);
+  border-radius: var(--vg-r-control);
+}
+.sal-form__contexto-etiqueta { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); }
+.sal-form__contexto-valor { font-weight: var(--vg-peso-medio); }
+.sal-form__reintento { margin-top: var(--vg-e-2); }
+
+@media (max-width: 719px) {
+  .sal-form__grid { grid-template-columns: 1fr; }
+  .sal-filtro-corto, .sal-filtro-paquete, .sal-filtro-fecha { width: 100%; }
+  .sal-acciones { margin-left: 0; }
+  .sal-cupo { min-width: 0; }
+}

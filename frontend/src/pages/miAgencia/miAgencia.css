@@ -1,0 +1,57 @@
+/* Mi agencia y consumo del plan (prefijo mia-). ConsumoPlan se reutiliza en el detalle de agencia. */
+.mia-pagina { display: flex; flex-direction: column; gap: var(--vg-e-6); }
+.mia-rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vg-e-6); align-items: start; }
+
+.mia-panel {
+  background: var(--vg-superficie);
+  border: 1px solid var(--vg-borde);
+  border-radius: var(--vg-r-panel);
+  padding: var(--vg-e-5) var(--vg-e-6) var(--vg-e-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--vg-e-4);
+  min-width: 0;
+}
+.mia-panel__cabecera { display: flex; align-items: center; justify-content: space-between; gap: var(--vg-e-3); flex-wrap: wrap; }
+.mia-panel__nota { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); padding-top: var(--vg-e-3); border-top: 1px solid var(--vg-borde); }
+.mia-panel__destacado { font-weight: var(--vg-peso-semi); color: var(--vg-tinta); }
+
+.mia-datos { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vg-e-4) var(--vg-e-6); }
+.mia-dato { min-width: 0; }
+.mia-dato dt { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); }
+.mia-dato dd { margin: 2px 0 0; font-weight: var(--vg-peso-medio); overflow-wrap: anywhere; }
+
+.mia-plan { display: flex; flex-direction: column; gap: 2px; }
+.mia-plan__nombre { font-size: var(--vg-texto-2xl); font-weight: var(--vg-peso-fuerte); letter-spacing: -0.01em; line-height: var(--vg-alto-linea-titulo); }
+.mia-plan__precio { color: var(--vg-tinta-2); font-variant-numeric: tabular-nums; }
+
+/* Consumo: tres lecturas separadas por filetes verticales */
+.mia-consumo { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mia-consumo__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vg-e-2);
+  padding: 0 var(--vg-e-6);
+  min-width: 0;
+}
+.mia-consumo__item:first-child { padding-left: 0; }
+.mia-consumo__item:last-child { padding-right: 0; }
+.mia-consumo__item + .mia-consumo__item { border-left: 1px solid var(--vg-borde); }
+.mia-consumo__etiqueta { font-size: var(--vg-texto-sm); font-weight: var(--vg-peso-medio); color: var(--vg-tinta-2); }
+.mia-consumo__cifra { font-variant-numeric: tabular-nums; line-height: 1.1; }
+.mia-consumo__usados { font-size: var(--vg-texto-3xl); font-weight: var(--vg-peso-fuerte); letter-spacing: -0.02em; }
+.mia-consumo__limite { font-size: var(--vg-texto-md); color: var(--vg-tinta-2); }
+.mia-consumo__nota { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); }
+.mia-consumo__nota--aviso { color: var(--vg-aviso); font-weight: var(--vg-peso-medio); }
+.mia-consumo__nota--peligro { color: var(--vg-peligro); font-weight: var(--vg-peso-medio); }
+
+@media (max-width: 1023px) {
+  .mia-rejilla { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 719px) {
+  .mia-panel { padding: var(--vg-e-4) var(--vg-e-4) var(--vg-e-5); }
+  .mia-datos { grid-template-columns: minmax(0, 1fr); }
+  .mia-consumo { grid-template-columns: minmax(0, 1fr); gap: var(--vg-e-5); }
+  .mia-consumo__item { padding: 0; }
+  .mia-consumo__item + .mia-consumo__item { border-left: 0; border-top: 1px solid var(--vg-borde); padding-top: var(--vg-e-5); }
+}

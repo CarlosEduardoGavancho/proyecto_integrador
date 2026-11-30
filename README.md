@@ -15,7 +15,7 @@ Universidad Andina del Cusco. El nombre ViajaGest es provisional.
 |---|---|
 | Análisis y diseño (Hito 1) | Hecho: requerimientos, modelo de datos, diagrama ER, arquitectura y estructura tecnológica en `docs/` |
 | Backend (API REST) | Fase 3 escrita: autenticación JWT, roles (SUPER_ADMIN, ADMIN_AGENCIA, AGENTE), planes y suscripciones, límites del plan y documentación OpenAPI. Clientes, catálogo, reservas, pagos y panel de la Fase 2 |
-| Frontend (React) | Sin iniciar; solo está la carpeta preparada |
+| Frontend (React) | Fase 4 escrita: React + Vite + Axios con login JWT, menús y permisos por rol, clientes, paquetes, salidas, reservas con pasajeros, pagos, panel, usuarios, mi agencia y zona de plataforma. Ver [`frontend/README.md`](frontend/README.md) |
 
 ## Arquitectura
 
@@ -51,7 +51,7 @@ viajagest/
 ├── README.md
 ├── .gitignore
 ├── backend/        API REST: src/, prisma/ (esquema, migraciones y seed), tests/, postman/ y scripts/
-├── frontend/       Aplicación React (por construir); ver frontend/README.md
+├── frontend/       Aplicación React (Vite); ver frontend/README.md
 └── docs/           Documentación del proyecto; ver docs/README.md
 ```
 

@@ -1,0 +1,47 @@
+/* Clientes: lista, detalle y formulario. Solo variables de tokens.css. */
+
+/* Acciones por fila */
+.cli-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-e-1); margin-left: calc(var(--vg-e-2) * -1); }
+.vg-btn.cli-accion--peligro { color: var(--vg-peligro); }
+.vg-btn.cli-accion--peligro:hover:not(:disabled) { background: var(--vg-peligro-fondo); color: var(--vg-peligro); }
+
+.cli-documento { display: flex; flex-direction: column; line-height: 1.3; }
+.cli-documento__tipo { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); }
+.cli-documento__numero { font-variant-numeric: tabular-nums; }
+.cli-tenue { color: var(--vg-tinta-3); }
+.cli-email { overflow-wrap: anywhere; }
+
+/* Filtros */
+.cli-filtro-busqueda { flex: 1 1 280px; max-width: 420px; }
+.cli-filtro-estado { width: 180px; }
+
+/* Detalle */
+.cli-detalle { display: grid; gap: var(--vg-e-6); }
+.cli-panel {
+  background: var(--vg-superficie);
+  border: 1px solid var(--vg-borde);
+  border-radius: var(--vg-r-panel);
+  padding: var(--vg-e-5) var(--vg-e-6);
+}
+.cli-panel__cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--vg-e-2) var(--vg-e-4); margin-bottom: var(--vg-e-4); }
+.cli-panel__ayuda { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); max-width: 70ch; }
+
+.cli-ficha { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--vg-e-4) var(--vg-e-6); margin: 0; }
+.cli-ficha__dato { min-width: 0; }
+.cli-ficha dt { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); margin-bottom: 2px; }
+.cli-ficha dd { margin: 0; overflow-wrap: anywhere; }
+
+.cli-reservar-nota { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); }
+.cli-reservas-lista { display: grid; gap: var(--vg-e-3); }
+
+/* Formulario (también lo usa el asistente de reservas) */
+.cli-form { display: grid; gap: var(--vg-e-4); }
+.cli-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vg-e-4); }
+.cli-form__grid--documento { grid-template-columns: minmax(160px, 0.8fr) 1.2fr; }
+
+@media (max-width: 719px) {
+  .cli-panel { padding: var(--vg-e-4); }
+  .cli-form__grid, .cli-form__grid--documento { grid-template-columns: 1fr; }
+  .cli-filtro-busqueda, .cli-filtro-estado { width: 100%; max-width: none; flex-basis: auto; }
+  .cli-acciones { margin-left: 0; }
+}

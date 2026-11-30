@@ -1,0 +1,40 @@
+/* Usuarios de la agencia (prefijo usu-). */
+.usu-propio { color: var(--vg-tinta-2); font-weight: var(--vg-peso-normal); }
+.usu-correo { overflow-wrap: anywhere; }
+.usu-acciones { display: inline-flex; gap: var(--vg-e-2); flex-wrap: wrap; }
+
+.usu-formulario { display: flex; flex-direction: column; gap: var(--vg-e-4); }
+
+/* Sección plegable «Cambiar contraseña» */
+.usu-plegable { border-top: 1px solid var(--vg-borde); padding-top: var(--vg-e-3); display: flex; flex-direction: column; gap: var(--vg-e-4); }
+.usu-plegable__boton {
+  align-self: flex-start;
+  min-height: var(--vg-control-alto);
+  padding: 0 var(--vg-e-2);
+  margin-left: calc(var(--vg-e-2) * -1);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vg-e-2);
+  border: 0;
+  background: transparent;
+  color: var(--vg-lago);
+  font-weight: var(--vg-peso-semi);
+  cursor: pointer;
+  border-radius: var(--vg-r-control);
+}
+.usu-plegable__boton:hover { background: var(--vg-lago-suave); }
+.usu-plegable__boton::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--vg-transicion);
+}
+.usu-plegable__boton[aria-expanded="true"]::before { transform: rotate(45deg); }
+.usu-plegable__cuerpo { display: flex; flex-direction: column; gap: var(--vg-e-4); }
+
+@media (max-width: 719px) {
+  .usu-acciones { width: 100%; }
+}

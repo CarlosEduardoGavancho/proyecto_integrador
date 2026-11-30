@@ -1,0 +1,28 @@
+.vg-progreso { display: flex; align-items: center; gap: var(--vg-e-3); min-width: 90px; }
+.vg-progreso__pista {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: var(--vg-r-pildora);
+  background: var(--vg-neutro-fondo);
+  box-shadow: inset 0 0 0 1px var(--vg-neutro-borde);
+}
+.vg-progreso__relleno {
+  height: 100%;
+  border-radius: var(--vg-r-pildora);
+  background: var(--vg-lago);
+  transition: width 240ms ease-out;
+}
+.vg-progreso__pista--aviso .vg-progreso__relleno { background: var(--vg-aviso); }
+.vg-progreso__pista--peligro .vg-progreso__relleno { background: var(--vg-peligro); }
+.vg-progreso__marca {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--vg-tinta);
+  border-radius: 1px;
+}
+.vg-progreso__texto { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .vg-progreso__relleno { transition: none; } }

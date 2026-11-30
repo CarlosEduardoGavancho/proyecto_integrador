@@ -1,0 +1,97 @@
+/* Reinicio, tipografía base y utilidades compartidas. Solo variables de tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--vg-piedra);
+  color: var(--vg-tinta);
+  font-family: var(--vg-fuente);
+  font-size: var(--vg-texto-md);
+  font-weight: var(--vg-peso-normal);
+  line-height: var(--vg-alto-linea);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: var(--vg-peso-semi);
+  line-height: var(--vg-alto-linea-titulo);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--vg-texto-2xl); font-weight: var(--vg-peso-fuerte); }
+h2 { font-size: var(--vg-texto-lg); }
+h3 { font-size: var(--vg-texto-md); }
+
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+
+a {
+  color: var(--vg-lago);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--vg-lago-hover); }
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+table { border-collapse: collapse; }
+
+:focus { outline: none; }
+:focus-visible {
+  outline: none;
+  box-shadow: var(--vg-anillo);
+  border-radius: var(--vg-r-control);
+}
+
+::selection { background: var(--vg-lago-suave); color: var(--vg-tinta); }
+
+/* Utilidades */
+.vg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.vg-cifras { font-variant-numeric: tabular-nums; }
+
+.vg-enlace-salto {
+  position: absolute;
+  top: var(--vg-e-2);
+  left: var(--vg-e-2);
+  z-index: 100;
+  padding: var(--vg-e-2) var(--vg-e-4);
+  background: var(--vg-superficie);
+  color: var(--vg-lago);
+  font-weight: var(--vg-peso-medio);
+  border-radius: var(--vg-r-control);
+  border: 1px solid var(--vg-lago);
+  transform: translateY(-200%);
+}
+.vg-enlace-salto:focus { transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,65 @@
+/* Panel de agencia (prefijo pan-). Solo tokens de tokens.css. */
+.pan-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--vg-e-4);
+  margin-bottom: var(--vg-e-8);
+}
+.pan-ingresos { grid-column: span 2; display: grid; }
+.pan-ingresos .vg-stat {
+  background: var(--vg-lago-suave);
+  border-color: var(--vg-info-borde);
+  justify-content: center;
+}
+.pan-ingresos .vg-stat__valor { font-size: calc(var(--vg-texto-3xl) * 1.25); color: var(--vg-lago-profundo); }
+
+.pan-bloque { margin-bottom: var(--vg-e-8); }
+.pan-bloque > h2 { margin-bottom: var(--vg-e-3); }
+.pan-bloque__ayuda { color: var(--vg-tinta-2); font-size: var(--vg-texto-sm); margin: calc(-1 * var(--vg-e-2)) 0 var(--vg-e-3); }
+.pan-vacio {
+  padding: var(--vg-e-6);
+  background: var(--vg-superficie);
+  border: 1px solid var(--vg-borde);
+  border-radius: var(--vg-r-panel);
+  color: var(--vg-tinta-2);
+}
+
+/* Barra apilada: 12 px, hueco de 2 px entre segmentos con el color de la superficie */
+.pan-barra-bloque {
+  padding: var(--vg-e-5);
+  background: var(--vg-superficie);
+  border: 1px solid var(--vg-borde);
+  border-radius: var(--vg-r-panel);
+}
+.pan-barra {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  overflow: hidden;
+  border-radius: var(--vg-r-pildora);
+  background: var(--vg-superficie);
+}
+.pan-barra__segmento { min-width: 4px; flex-basis: 0; }
+.pan-barra__segmento--aviso { background: var(--vg-aviso); }
+.pan-barra__segmento--info { background: var(--vg-info); }
+.pan-barra__segmento--exito { background: var(--vg-exito); }
+.pan-barra__segmento--neutro { background: var(--vg-neutro); }
+
+.pan-leyenda {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--vg-e-3) var(--vg-e-6);
+  margin-top: var(--vg-e-4);
+}
+.pan-leyenda__item { display: flex; align-items: baseline; gap: var(--vg-e-2); }
+.pan-leyenda__punto { flex: none; width: 10px; height: 10px; border-radius: var(--vg-r-pildora); align-self: center; }
+.pan-leyenda__texto { color: var(--vg-tinta-2); font-size: var(--vg-texto-sm); font-weight: var(--vg-peso-medio); }
+.pan-leyenda__cifra { margin-left: auto; font-weight: var(--vg-peso-semi); font-variant-numeric: tabular-nums; }
+.pan-leyenda__porcentaje { color: var(--vg-tinta-3); font-weight: var(--vg-peso-normal); font-size: var(--vg-texto-sm); }
+
+@media (max-width: 719px) {
+  .pan-ingresos { grid-column: auto; }
+  .pan-ingresos .vg-stat__valor { font-size: var(--vg-texto-3xl); }
+  .pan-barra-bloque { padding: var(--vg-e-4); }
+}

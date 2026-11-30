@@ -1,0 +1,234 @@
+/* Armazón de la app: menú lateral, barra superior, contenido y vistas públicas. */
+.vg-app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--vg-sidebar) minmax(0, 1fr);
+}
+
+/* Menú lateral */
+.vg-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--vg-lago-profundo);
+  color: var(--vg-sobre-oscuro);
+  z-index: 40;
+}
+.vg-sidebar > nav { flex: 1; min-height: 0; overflow-y: auto; }
+.vg-sidebar a:focus-visible,
+.vg-sidebar button:focus-visible {
+  box-shadow: 0 0 0 2px var(--vg-lago-profundo), 0 0 0 4px var(--vg-foco-oscuro);
+}
+
+.vg-marca {
+  position: relative;
+  padding: calc(var(--vg-e-5) + 6px) var(--vg-e-5) var(--vg-e-5);
+  display: flex;
+  align-items: center;
+  gap: var(--vg-e-3);
+}
+.vg-marca__nombre {
+  font-size: var(--vg-texto-xl);
+  font-weight: var(--vg-peso-fuerte);
+  letter-spacing: -0.02em;
+  color: var(--vg-superficie);
+}
+.vg-marca__sub {
+  display: block;
+  font-size: var(--vg-texto-xs);
+  font-weight: var(--vg-peso-normal);
+  letter-spacing: 0;
+  color: var(--vg-sobre-oscuro);
+  opacity: 0.72;
+}
+
+.vg-awayu {
+  display: block;
+  height: 6px;
+  background: var(--vg-awayu);
+}
+.vg-awayu--borde-superior {
+  position: absolute;
+  inset: 0 0 auto 0;
+}
+
+.vg-menu {
+  padding: var(--vg-e-2) var(--vg-e-3) var(--vg-e-4);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+}
+.vg-menu__enlace {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--vg-e-3);
+  min-height: 40px;
+  padding: 0 var(--vg-e-3);
+  color: var(--vg-sobre-oscuro);
+  text-decoration: none;
+  font-weight: var(--vg-peso-medio);
+  border-radius: var(--vg-r-control);
+  transition: background var(--vg-transicion), color var(--vg-transicion);
+}
+.vg-menu__enlace:hover { background: var(--vg-lago-profundo-2); color: var(--vg-superficie); }
+.vg-menu__enlace[aria-current="page"] {
+  background: var(--vg-lago-profundo-2);
+  color: var(--vg-superficie);
+}
+.vg-menu__enlace[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--vg-cochinilla);
+}
+.vg-menu__icono { width: 18px; height: 18px; flex: none; opacity: 0.85; }
+
+.vg-sidebar__pie {
+  padding: var(--vg-e-4) var(--vg-e-5);
+  font-size: var(--vg-texto-xs);
+  color: var(--vg-sobre-oscuro);
+  opacity: 0.6;
+}
+
+.vg-sidebar__fondo { display: none; }
+
+/* Zona principal */
+.vg-principal { min-width: 0; display: flex; flex-direction: column; }
+
+.vg-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--vg-topbar);
+  display: flex;
+  align-items: center;
+  gap: var(--vg-e-4);
+  padding: 0 var(--vg-e-8);
+  background: var(--vg-superficie);
+  border-bottom: 1px solid var(--vg-borde);
+}
+.vg-topbar .vg-topbar__menu { display: none; }
+.vg-topbar__agencia {
+  font-weight: var(--vg-peso-semi);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vg-topbar__espacio { flex: 1; }
+.vg-topbar__usuario {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+  min-width: 0;
+}
+.vg-topbar__nombre { font-weight: var(--vg-peso-medio); font-size: var(--vg-texto-sm); }
+.vg-topbar__rol { font-size: var(--vg-texto-xs); color: var(--vg-tinta-2); }
+
+.vg-contenido {
+  width: 100%;
+  max-width: calc(var(--vg-contenido-max) + 2 * var(--vg-e-8));
+  padding: var(--vg-e-8);
+  margin: 0;
+  flex: 1;
+}
+/* El foco programático al cambiar de ruta no debe pintar un anillo sobre todo el contenido. */
+.vg-contenido:focus, .vg-contenido:focus-visible { outline: none; box-shadow: none; }
+
+/* Banner de solo lectura */
+.vg-banner-lectura {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--vg-e-1) var(--vg-e-4);
+  padding: var(--vg-e-3) var(--vg-e-8);
+  background: var(--vg-aviso-fondo);
+  border-bottom: 1px solid var(--vg-aviso-borde);
+  color: var(--vg-aviso);
+  font-size: var(--vg-texto-sm);
+}
+.vg-banner-lectura a { color: var(--vg-aviso); font-weight: var(--vg-peso-semi); }
+
+/* Vistas públicas */
+.vg-publico {
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  padding: var(--vg-e-12) var(--vg-e-4);
+}
+.vg-publico__tarjeta {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: var(--vg-superficie);
+  border: 1px solid var(--vg-borde);
+  border-radius: var(--vg-r-panel);
+  padding: calc(var(--vg-e-8) + 6px) var(--vg-e-8) var(--vg-e-8);
+  overflow: hidden;
+  margin-top: var(--vg-e-8);
+}
+.vg-publico__tarjeta--ancha { max-width: 640px; }
+.vg-publico__marca { margin-bottom: var(--vg-e-6); }
+.vg-publico__nombre {
+  font-size: var(--vg-texto-2xl);
+  font-weight: var(--vg-peso-fuerte);
+  letter-spacing: -0.02em;
+}
+.vg-publico__lema { color: var(--vg-tinta-2); margin-top: var(--vg-e-1); }
+
+/* Tableta: menú lateral como cajón */
+@media (max-width: 1023px) {
+  .vg-app { grid-template-columns: minmax(0, 1fr); }
+  .vg-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(var(--vg-sidebar), 86vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 180ms ease-out, visibility 0s linear 180ms;
+    box-shadow: none;
+  }
+  .vg-sidebar--abierto {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 180ms ease-out, visibility 0s;
+    box-shadow: var(--vg-sombra-flotante);
+  }
+  .vg-sidebar__fondo {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: var(--vg-velo-oscuro);
+    border: 0;
+  }
+  .vg-topbar { padding: 0 var(--vg-e-4); }
+  .vg-topbar .vg-topbar__menu { display: inline-flex; }
+  .vg-banner-lectura { padding: var(--vg-e-3) var(--vg-e-4); }
+  .vg-contenido { padding: var(--vg-e-6) var(--vg-e-4); }
+}
+
+@media (max-width: 719px) {
+  .vg-publico { padding: var(--vg-e-4); }
+  .vg-publico__tarjeta { padding: calc(var(--vg-e-6) + 6px) var(--vg-e-5) var(--vg-e-6); margin-top: var(--vg-e-2); }
+  .vg-topbar__usuario .vg-topbar__rol { display: none; }
+}
+
+/* En pantallas muy estrechas el nombre del usuario no cabe junto a la agencia: se oculta (sigue en Mi perfil). */
+@media (max-width: 479px) {
+  .vg-topbar { gap: var(--vg-e-2); }
+  .vg-topbar__usuario { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg-sidebar { transition: none; }
+}
