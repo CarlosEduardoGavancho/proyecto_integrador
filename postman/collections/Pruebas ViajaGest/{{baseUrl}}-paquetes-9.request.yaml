@@ -1,0 +1,33 @@
+$kind: http-request
+name: "{{baseUrl}}/paquetes"
+description: ""
+url: "{{baseUrl}}/paquetes/9999"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"nombre\": \"Lima Gastronómica Premium 3D/2N\",\r
+
+    \  \"destino\": \"Lima\",\r
+
+    \  \"descripcion\": \"Tour de cebicherías, mercados y clase de cocina\",\r
+
+    \  \"tipo\": \"NACIONAL\",\r
+
+    \  \"duracionDias\": 3,\r
+
+    \  \"precioPersona\": 990\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 11000

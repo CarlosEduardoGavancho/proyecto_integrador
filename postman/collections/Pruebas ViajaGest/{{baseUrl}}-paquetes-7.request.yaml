@@ -1,0 +1,29 @@
+$kind: http-request
+name: "{{baseUrl}}/paquetes"
+description: ""
+url: "{{baseUrl}}/paquetes"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"destino\": \"Lima\",\r
+
+    \  \"tipo\": \"NACIONAL\",\r
+
+    \  \"duracionDias\": 3,\r
+
+    \  \"precioPersona\": 890\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 9000

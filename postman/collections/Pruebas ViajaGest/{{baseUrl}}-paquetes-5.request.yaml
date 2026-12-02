@@ -1,0 +1,16 @@
+$kind: http-request
+name: "{{baseUrl}}/paquetes"
+description: ""
+url: "{{baseUrl}}/paquetes/6"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 7000

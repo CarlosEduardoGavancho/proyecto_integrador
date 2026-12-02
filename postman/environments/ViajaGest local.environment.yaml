@@ -1,0 +1,6 @@
+name: ViajaGest local
+values:
+  - key: baseUrl
+    value: ''
+  - key: token
+    value: ''

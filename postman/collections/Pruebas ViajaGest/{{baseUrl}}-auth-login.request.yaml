@@ -1,0 +1,9 @@
+$kind: http-request
+name: "{{baseUrl}}/auth/login"
+description: ""
+url: "{{baseUrl}}/auth/login"
+method: POST
+body:
+  type: json
+  content: '{ "email": "admin@andestravel.pe", "password": "ProyectoIntegrador123" }'
+order: 1000
