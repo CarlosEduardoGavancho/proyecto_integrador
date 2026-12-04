@@ -1,20 +1,24 @@
 /* Panel de agencia (prefijo pan-). Solo tokens de tokens.css. */
 .pan-tarjetas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--vg-e-4);
   margin-bottom: var(--vg-e-8);
 }
-.pan-ingresos { grid-column: span 2; display: grid; }
+.pan-ingresos { grid-column: span 2; grid-row: span 2; display: grid; }
 .pan-ingresos .vg-stat {
-  background: var(--vg-lago-suave);
-  border-color: var(--vg-info-borde);
   justify-content: center;
+  background: var(--vg-degradado-aurora);
+  border-color: transparent;
+  box-shadow: var(--vg-sombra-2);
+  color: var(--vg-superficie);
 }
-.pan-ingresos .vg-stat__valor { font-size: calc(var(--vg-texto-3xl) * 1.25); color: var(--vg-lago-profundo); }
+.pan-ingresos .vg-stat__etiqueta { color: var(--vg-sobre-oscuro); }
+.pan-ingresos .vg-stat__detalle { color: var(--vg-sobre-oscuro); opacity: 0.85; }
+.pan-ingresos .vg-stat__valor { font-size: calc(var(--vg-texto-3xl) * 1.25); color: var(--vg-superficie); }
 
 .pan-bloque { margin-bottom: var(--vg-e-8); }
-.pan-bloque > h2 { margin-bottom: var(--vg-e-3); }
+.pan-bloque > h2 { margin-bottom: var(--vg-e-3); font-size: var(--vg-texto-lg); }
 .pan-bloque__ayuda { color: var(--vg-tinta-2); font-size: var(--vg-texto-sm); margin: calc(-1 * var(--vg-e-2)) 0 var(--vg-e-3); }
 .pan-vacio {
   padding: var(--vg-e-6);
@@ -22,6 +26,7 @@
   border: 1px solid var(--vg-borde);
   border-radius: var(--vg-r-panel);
   color: var(--vg-tinta-2);
+  box-shadow: var(--vg-sombra-1);
 }
 
 /* Barra apilada: 12 px, hueco de 2 px entre segmentos con el color de la superficie */
@@ -30,6 +35,7 @@
   background: var(--vg-superficie);
   border: 1px solid var(--vg-borde);
   border-radius: var(--vg-r-panel);
+  box-shadow: var(--vg-sombra-1);
 }
 .pan-barra {
   display: flex;
@@ -58,8 +64,13 @@
 .pan-leyenda__cifra { margin-left: auto; font-weight: var(--vg-peso-semi); font-variant-numeric: tabular-nums; }
 .pan-leyenda__porcentaje { color: var(--vg-tinta-3); font-weight: var(--vg-peso-normal); font-size: var(--vg-texto-sm); }
 
+@media (max-width: 1023px) {
+  .pan-tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pan-ingresos { grid-row: auto; }
+}
+
 @media (max-width: 719px) {
-  .pan-ingresos { grid-column: auto; }
+  .pan-ingresos { grid-column: span 2; }
   .pan-ingresos .vg-stat__valor { font-size: var(--vg-texto-3xl); }
   .pan-barra-bloque { padding: var(--vg-e-4); }
 }

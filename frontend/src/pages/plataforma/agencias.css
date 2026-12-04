@@ -13,6 +13,7 @@
   flex-direction: column;
   gap: var(--vg-e-4);
   min-width: 0;
+  box-shadow: var(--vg-sombra-1);
 }
 .age-panel__cabecera { display: flex; align-items: center; justify-content: space-between; gap: var(--vg-e-3); flex-wrap: wrap; }
 .age-vacio-linea { color: var(--vg-tinta-2); }
@@ -49,6 +50,7 @@
   border: 1px solid var(--vg-borde);
   border-radius: var(--vg-r-panel);
   padding: var(--vg-e-2) var(--vg-e-6) var(--vg-e-6);
+  box-shadow: var(--vg-sombra-1);
 }
 .age-grupo__titulo { padding: 0 var(--vg-e-2); margin-left: calc(var(--vg-e-2) * -1); font-size: var(--vg-texto-lg); font-weight: var(--vg-peso-semi); }
 .age-rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vg-e-4); margin-top: var(--vg-e-2); }

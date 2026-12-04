@@ -3,15 +3,18 @@
   background: var(--vg-superficie);
   border: 1px solid var(--vg-borde);
   border-radius: var(--vg-r-panel);
+  box-shadow: var(--vg-sombra-1);
   overflow-x: auto;
 }
 .vg-tabla { width: 100%; font-size: var(--vg-texto-md); }
 .vg-tabla th {
-  height: 40px;
+  height: 42px;
   padding: 0 var(--vg-e-4);
   text-align: left;
-  font-size: var(--vg-texto-sm);
+  font-size: var(--vg-texto-xs);
   font-weight: var(--vg-peso-semi);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--vg-tinta-2);
   background: var(--vg-superficie-2);
   border-bottom: 1px solid var(--vg-borde);
@@ -25,7 +28,7 @@
 }
 .vg-tabla tbody tr:last-child td { border-bottom: 0; }
 .vg-tabla tbody tr { transition: background var(--vg-transicion); }
-.vg-tabla tbody tr:hover { background: var(--vg-superficie-2); }
+.vg-tabla tbody tr:hover { background: color-mix(in srgb, var(--vg-lago-suave) 55%, var(--vg-superficie)); }
 .vg-tabla__fila--clicable { cursor: pointer; }
 .vg-tabla .vg-tabla__der { text-align: right; font-variant-numeric: tabular-nums; }
 /* Montos y cifras en una sola línea; las celdas dobles no se estrechan hasta una palabra por línea. */
@@ -50,7 +53,7 @@
 .vg-tabla a { font-weight: var(--vg-peso-medio); }
 
 @media (max-width: 719px) {
-  .vg-tabla-envoltura { background: transparent; border: 0; overflow: visible; }
+  .vg-tabla-envoltura { background: transparent; border: 0; box-shadow: none; overflow: visible; }
   .vg-tabla, .vg-tabla tbody, .vg-tabla tr, .vg-tabla td { display: block; width: 100%; }
   .vg-tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
   .vg-tabla tbody { display: flex; flex-direction: column; gap: var(--vg-e-3); }
@@ -58,6 +61,7 @@
     background: var(--vg-superficie);
     border: 1px solid var(--vg-borde);
     border-radius: var(--vg-r-panel);
+    box-shadow: var(--vg-sombra-1);
     padding: var(--vg-e-1) 0;
   }
   .vg-tabla td {

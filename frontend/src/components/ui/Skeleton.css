@@ -2,6 +2,7 @@
   background: var(--vg-superficie);
   border: 1px solid var(--vg-borde);
   border-radius: var(--vg-r-panel);
+  box-shadow: var(--vg-sombra-1);
   overflow: hidden;
 }
 .vg-skeleton__fila {

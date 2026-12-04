@@ -2,18 +2,30 @@
   display: flex;
   flex-direction: column;
   gap: var(--vg-e-1);
-  padding: var(--vg-e-4) var(--vg-e-5);
+  position: relative;
+  overflow: hidden;
+  padding: var(--vg-e-5);
   background: var(--vg-superficie);
   border: 1px solid var(--vg-borde);
   border-radius: var(--vg-r-panel);
+  box-shadow: var(--vg-sombra-1);
   color: var(--vg-tinta);
   text-decoration: none;
   min-width: 0;
 }
-.vg-stat--enlace { transition: border-color var(--vg-transicion), background var(--vg-transicion); }
-.vg-stat--enlace:hover { border-color: var(--vg-lago); background: var(--vg-superficie-2); color: var(--vg-tinta); }
+.vg-stat--enlace { transition: border-color var(--vg-transicion), box-shadow var(--vg-transicion), transform var(--vg-transicion); }
+.vg-stat--enlace:hover { border-color: var(--vg-info-borde); box-shadow: var(--vg-sombra-2); transform: translateY(-2px); color: var(--vg-tinta); }
+.vg-stat--enlace::after {
+  content: "→";
+  position: absolute;
+  top: var(--vg-e-4);
+  right: var(--vg-e-5);
+  color: var(--vg-tinta-3);
+  transition: transform var(--vg-transicion), color var(--vg-transicion);
+}
+.vg-stat--enlace:hover::after { color: var(--vg-lago); transform: translateX(3px); }
 .vg-stat__etiqueta { display: inline-flex; align-items: center; gap: var(--vg-e-2); font-size: var(--vg-texto-sm); font-weight: var(--vg-peso-medio); color: var(--vg-tinta-2); }
-.vg-stat__punto { width: 8px; height: 8px; border-radius: var(--vg-r-pildora); background: var(--vg-neutro); }
+.vg-stat__punto { width: 10px; height: 10px; box-shadow: 0 0 0 3px var(--vg-neutro-fondo); border-radius: var(--vg-r-pildora); background: var(--vg-neutro); }
 .vg-stat__punto--exito { background: var(--vg-exito); }
 .vg-stat__punto--aviso { background: var(--vg-aviso); }
 .vg-stat__punto--peligro { background: var(--vg-peligro); }
@@ -27,3 +39,8 @@
   overflow-wrap: anywhere;
 }
 .vg-stat__detalle { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); font-variant-numeric: tabular-nums; }
+.vg-stat__punto--exito { box-shadow: 0 0 0 3px var(--vg-exito-fondo); }
+.vg-stat__punto--aviso { box-shadow: 0 0 0 3px var(--vg-aviso-fondo); }
+.vg-stat__punto--peligro { box-shadow: 0 0 0 3px var(--vg-peligro-fondo); }
+.vg-stat__punto--info { box-shadow: 0 0 0 3px var(--vg-info-fondo); }
+@media (prefers-reduced-motion: reduce) { .vg-stat--enlace:hover { transform: none; } }

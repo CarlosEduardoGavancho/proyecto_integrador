@@ -7,11 +7,12 @@
   background: var(--vg-superficie);
   border: 1px dashed var(--vg-borde-fuerte);
   border-radius: var(--vg-r-panel);
+  background-image: radial-gradient(70% 120% at 100% 0%, var(--vg-lago-suave) 0%, transparent 60%);
 }
 .vg-vacio__titulo { font-size: var(--vg-texto-lg); font-weight: var(--vg-peso-semi); }
 .vg-vacio__texto { color: var(--vg-tinta-2); max-width: 60ch; }
 .vg-vacio__accion { margin-top: var(--vg-e-2); display: flex; flex-wrap: wrap; gap: var(--vg-e-2); }
-.vg-vacio--error { border-style: solid; border-color: var(--vg-peligro-borde); background: var(--vg-peligro-fondo); }
+.vg-vacio--error { border-style: solid; border-color: var(--vg-peligro-borde); background: var(--vg-peligro-fondo); background-image: none; }
 .vg-vacio--error .vg-vacio__titulo { color: var(--vg-peligro); }
 .vg-vacio--error .vg-vacio__texto { color: var(--vg-tinta); }
 

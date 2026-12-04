@@ -22,6 +22,7 @@
   border: 1px solid var(--vg-borde);
   border-radius: var(--vg-r-panel);
   padding: var(--vg-e-5) var(--vg-e-6);
+  box-shadow: var(--vg-sombra-1);
 }
 .cli-panel__cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--vg-e-2) var(--vg-e-4); margin-bottom: var(--vg-e-4); }
 .cli-panel__ayuda { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); max-width: 70ch; }

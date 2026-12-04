@@ -19,6 +19,7 @@
   border: 1px solid var(--vg-borde);
   border-radius: var(--vg-r-panel);
   padding: var(--vg-e-5) var(--vg-e-6);
+  box-shadow: var(--vg-sombra-1);
 }
 .paq-panel__cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--vg-e-3) var(--vg-e-4); margin-bottom: var(--vg-e-4); }
 .paq-panel__acciones { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--vg-e-3); }

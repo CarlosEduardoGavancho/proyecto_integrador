@@ -1,10 +1,10 @@
 :root {
   /* Color base */
-  --vg-piedra: #F2F4F3;        /* fondo de la app */
+  --vg-piedra: #F3F5F7;        /* fondo de la app */
   --vg-superficie: #FFFFFF;     /* paneles, tablas, modales */
-  --vg-superficie-2: #F7F9F8;   /* cabecera de tabla, filas hover */
-  --vg-borde: #D6DCD9;          /* bordes de 1 px */
-  --vg-borde-fuerte: #AEB8B4;   /* bordes de inputs */
+  --vg-superficie-2: #F6F8FA;   /* cabecera de tabla, filas hover */
+  --vg-borde: #DDE3E8;          /* bordes de 1 px */
+  --vg-borde-fuerte: #B4BEC6;   /* bordes de inputs */
   --vg-tinta: #1B2630;          /* texto principal (contraste 15:1 sobre blanco) */
   --vg-tinta-2: #4A5863;        /* texto secundario (7.3:1) */
   --vg-tinta-3: #66737D;        /* ayudas y placeholders (4.8:1) */
@@ -15,10 +15,16 @@
   --vg-lago-suave: #E3EEF2;     /* fondos seleccionados */
   --vg-lago-profundo: #12303C;  /* menú lateral */
   --vg-lago-profundo-2: #1C4352;/* hover/activo en menú */
+  --vg-lago-claro: #2B7A96;     /* extremo claro de degradados de marca */
   --vg-sobre-oscuro: #E6EEF1;   /* texto en menú lateral (12:1 sobre lago profundo) */
   --vg-cochinilla: #9B1D5A;     /* acento de marca: franja, indicador activo */
   --vg-maiz: #E0A526;           /* solo en la franja awayu */
   --vg-muna: #3F7D4E;           /* solo en la franja awayu */
+
+  /* Acento de marca (cochinilla): pestaña activa de la navegación y avatar. Blanco sobre él: 7.7:1 */
+  --vg-acento: var(--vg-cochinilla);
+  --vg-acento-hover: #7F1749;
+  --vg-acento-suave: #F6E4EC;
 
   /* Semánticos (texto / fondo / borde) */
   --vg-exito: #2E6B3E;   --vg-exito-fondo: #E5F1E8;   --vg-exito-borde: #A9CDB3;
@@ -37,8 +43,16 @@
     var(--vg-cochinilla) 0 18px, var(--vg-maiz) 18px 24px, var(--vg-lago) 24px 42px,
     var(--vg-muna) 42px 48px, var(--vg-piedra) 48px 51px);
 
+  /* Degradados de marca (aurora suave): menú lateral y panel de bienvenida */
+  --vg-degradado-menu: linear-gradient(180deg, #12303C 0%, #0F2833 100%);
+  --vg-degradado-aurora:
+    radial-gradient(60% 50% at 15% 10%, rgba(43, 122, 150, 0.55) 0%, transparent 70%),
+    radial-gradient(50% 45% at 90% 25%, rgba(155, 29, 90, 0.38) 0%, transparent 70%),
+    radial-gradient(55% 50% at 70% 95%, rgba(224, 165, 38, 0.22) 0%, transparent 70%),
+    linear-gradient(160deg, #12303C 0%, #0C222B 100%);
+
   /* Tipografía */
-  --vg-fuente: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --vg-fuente: "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --vg-texto-xs: 0.75rem;   /* 12 px: notas de pie */
   --vg-texto-sm: 0.8125rem; /* 13 px: ayudas, badges, celdas secundarias */
   --vg-texto-md: 0.9375rem; /* 15 px: cuerpo (html font-size 100 %) */
@@ -55,9 +69,12 @@
   --vg-e-6: 24px; --vg-e-8: 32px; --vg-e-10: 40px; --vg-e-12: 48px; --vg-e-16: 64px;
 
   /* Radios */
-  --vg-r-control: 4px; --vg-r-panel: 8px; --vg-r-pildora: 999px;
+  --vg-r-control: 8px; --vg-r-panel: 12px; --vg-r-grande: 16px; --vg-r-pildora: 999px;
 
-  /* Sombras (solo flotantes) */
+  /* Sombras: reposo (tarjetas), elevada (hover) y flotantes */
+  --vg-sombra-1: 0 1px 2px rgba(18, 48, 60, 0.05), 0 1px 3px rgba(18, 48, 60, 0.04);
+  --vg-sombra-2: 0 4px 12px rgba(18, 48, 60, 0.08), 0 2px 4px rgba(18, 48, 60, 0.04);
+  --vg-sombra-boton: 0 1px 2px rgba(18, 48, 60, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   --vg-sombra-flotante: 0 12px 32px rgba(18, 48, 60, 0.18), 0 2px 6px rgba(18, 48, 60, 0.08);
   --vg-sombra-menu: 0 6px 18px rgba(18, 48, 60, 0.14);
 
@@ -66,10 +83,10 @@
   --vg-velo-claro: rgba(255, 255, 255, 0.6);
 
   /* Medidas de layout */
-  --vg-sidebar: 240px; --vg-topbar: 56px; --vg-contenido-max: 1200px;
-  --vg-control-alto: 36px; --vg-fila-alto: 44px;
+  --vg-sidebar: 272px; --vg-topbar: 64px; --vg-contenido-max: 1200px;
+  --vg-control-alto: 40px; --vg-fila-alto: 48px;
 
   /* Movimiento */
-  --vg-transicion: 120ms ease-out;
+  --vg-transicion: 160ms cubic-bezier(0.2, 0, 0, 1);
 }
 @media (prefers-reduced-motion: reduce) { :root { --vg-transicion: 0ms; } }

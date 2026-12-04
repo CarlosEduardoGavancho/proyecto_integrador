@@ -1,5 +1,5 @@
 .vg-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.vg-field__etiqueta { font-size: var(--vg-texto-sm); font-weight: var(--vg-peso-medio); color: var(--vg-tinta); }
+.vg-field__etiqueta { font-size: var(--vg-texto-sm); font-weight: var(--vg-peso-semi); color: var(--vg-tinta); }
 .vg-field__asterisco { color: var(--vg-tinta-2); }
 .vg-field__ayuda { font-size: var(--vg-texto-sm); color: var(--vg-tinta-3); line-height: 1.4; }
 .vg-field__error { font-size: var(--vg-texto-sm); color: var(--vg-peligro); font-weight: var(--vg-peso-medio); line-height: 1.4; }
@@ -13,14 +13,15 @@
   border-radius: var(--vg-r-control);
   color: var(--vg-tinta);
   font-size: var(--vg-texto-md);
-  transition: border-color var(--vg-transicion), background var(--vg-transicion);
+  box-shadow: var(--vg-sombra-1);
+  transition: border-color var(--vg-transicion), background var(--vg-transicion), box-shadow var(--vg-transicion);
 }
 .vg-control::placeholder { color: var(--vg-tinta-3); }
 .vg-control:hover:not(:disabled) { border-color: var(--vg-tinta-3); }
-.vg-control:focus-visible { border-color: var(--vg-foco); box-shadow: var(--vg-anillo); }
-.vg-control:disabled { background: var(--vg-neutro-fondo); color: var(--vg-tinta-3); cursor: not-allowed; }
+.vg-control:focus-visible { border-color: var(--vg-foco); box-shadow: 0 0 0 3px color-mix(in srgb, var(--vg-foco) 22%, transparent); }
+.vg-control:disabled { box-shadow: none; background: var(--vg-neutro-fondo); color: var(--vg-tinta-3); cursor: not-allowed; }
 .vg-control[aria-invalid="true"] { border-color: var(--vg-peligro); background: var(--vg-peligro-fondo); }
-.vg-control[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 2px var(--vg-superficie), 0 0 0 4px var(--vg-peligro); }
+.vg-control[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--vg-peligro) 22%, transparent); }
 .vg-control[type="date"], .vg-control[type="number"] { font-variant-numeric: tabular-nums; }
 
 textarea.vg-control { padding: var(--vg-e-2) var(--vg-e-3); min-height: 88px; resize: vertical; line-height: 1.45; }
@@ -31,7 +32,7 @@ select.vg-control {
   background-image:
     linear-gradient(45deg, transparent 50%, var(--vg-tinta-2) 50%),
     linear-gradient(135deg, var(--vg-tinta-2) 50%, transparent 50%);
-  background-position: calc(100% - 17px) 15px, calc(100% - 12px) 15px;
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
   cursor: pointer;

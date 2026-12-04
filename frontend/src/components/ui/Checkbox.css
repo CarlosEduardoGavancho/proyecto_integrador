@@ -11,7 +11,7 @@
   margin: 1px 0 0;
   background: var(--vg-superficie);
   border: 1px solid var(--vg-borde-fuerte);
-  border-radius: var(--vg-r-control);
+  border-radius: 5px;
   cursor: pointer;
   display: grid;
   place-content: center;

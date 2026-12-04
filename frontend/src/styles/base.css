@@ -26,8 +26,8 @@ h1, h2, h3, h4 {
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
-h1 { font-size: var(--vg-texto-2xl); font-weight: var(--vg-peso-fuerte); }
-h2 { font-size: var(--vg-texto-lg); }
+h1 { font-size: var(--vg-texto-2xl); font-weight: 800; }
+h2 { font-size: var(--vg-texto-lg); font-weight: var(--vg-peso-fuerte); }
 h3 { font-size: var(--vg-texto-md); }
 
 p { margin: 0; }

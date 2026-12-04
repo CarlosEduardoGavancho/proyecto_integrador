@@ -13,5 +13,4 @@
 .vg-paginacion__controles { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-e-2); }
 .vg-paginacion__pagina { padding: 0 var(--vg-e-2); font-variant-numeric: tabular-nums; color: var(--vg-tinta); }
 .vg-paginacion__limite { display: inline-flex; align-items: center; gap: var(--vg-e-2); margin-right: var(--vg-e-2); }
-.vg-paginacion__limite .vg-control { width: auto; min-height: 30px; font-size: var(--vg-texto-sm); }
-.vg-paginacion__limite select.vg-control { background-position: calc(100% - 17px) 12px, calc(100% - 12px) 12px; }
+.vg-paginacion__limite .vg-control { width: auto; min-height: 32px; font-size: var(--vg-texto-sm); }

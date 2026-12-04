@@ -34,9 +34,13 @@
 .res-bloque__cabecera { display: flex; align-items: center; justify-content: space-between; gap: var(--vg-e-3); margin-bottom: var(--vg-e-3); }
 .res-nota { margin-top: var(--vg-e-3); color: var(--vg-tinta-3); font-size: var(--vg-texto-sm); line-height: 1.4; }
 .res-volver { margin-top: var(--vg-e-4); }
-.res-observaciones { padding: var(--vg-e-4); background: var(--vg-superficie); border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel); white-space: pre-wrap; overflow-wrap: anywhere; }
+.res-observaciones { padding: var(--vg-e-4); background: var(--vg-superficie); border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel); white-space: pre-wrap; overflow-wrap: anywhere;
+  box-shadow: var(--vg-sombra-1);
+}
 
-.res-ficha { padding: var(--vg-e-5); background: var(--vg-superficie); border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel); }
+.res-ficha { padding: var(--vg-e-5); background: var(--vg-superficie); border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel);
+  box-shadow: var(--vg-sombra-1);
+}
 .res-datos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -48,7 +52,9 @@
 .res-datos__aparte { display: block; font-size: var(--vg-texto-sm); font-weight: var(--vg-peso-normal); color: var(--vg-tinta-2); font-variant-numeric: tabular-nums; }
 
 .res-rejilla-detalle { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--vg-e-6); align-items: start; }
-.res-resumen { padding: var(--vg-e-5); background: var(--vg-superficie); border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel); }
+.res-resumen { padding: var(--vg-e-5); background: var(--vg-superficie); border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel);
+  box-shadow: var(--vg-sombra-1);
+}
 .res-cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vg-e-3) var(--vg-e-4); margin: 0 0 var(--vg-e-4); }
 .res-cifras dt { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); font-weight: var(--vg-peso-medio); }
 .res-cifras dd { margin: 0; font-size: var(--vg-texto-lg); font-weight: var(--vg-peso-fuerte); font-variant-numeric: tabular-nums; }
@@ -92,7 +98,9 @@
 .res-pasajeros__barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--vg-e-3); }
 .res-pasajeros__conteo { color: var(--vg-tinta-2); font-size: var(--vg-texto-sm); font-weight: var(--vg-peso-medio); }
 .res-pasajeros__lista { display: flex; flex-direction: column; gap: var(--vg-e-3); list-style: none; }
-.res-pasajero { padding: var(--vg-e-4); background: var(--vg-superficie); border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel); }
+.res-pasajero { padding: var(--vg-e-4); background: var(--vg-superficie); border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel);
+  box-shadow: var(--vg-sombra-1);
+}
 .res-pasajero__cabecera { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--vg-e-3); }
 .res-pasajero__titulo { font-size: var(--vg-texto-md); }
 .res-pasajero__campos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--vg-e-3) var(--vg-e-4); }
@@ -165,6 +173,7 @@
   border-radius: var(--vg-r-panel);
   cursor: pointer;
   transition: border-color var(--vg-transicion), background var(--vg-transicion);
+  box-shadow: var(--vg-sombra-1);
 }
 .res-opcion:hover { border-color: var(--vg-borde-fuerte); background: var(--vg-superficie-2); }
 .res-opcion--elegida, .res-opcion--elegida:hover { border-color: var(--vg-lago); background: var(--vg-lago-suave); }
@@ -179,9 +188,13 @@
 .res-vacio-paso { padding: var(--vg-e-6); background: var(--vg-superficie); border: 1px dashed var(--vg-borde-fuerte); border-radius: var(--vg-r-panel); color: var(--vg-tinta-2); }
 
 .res-revision { display: flex; flex-direction: column; gap: var(--vg-e-4); }
-.res-revision .res-datos { padding: var(--vg-e-4); background: var(--vg-superficie); border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel); }
+.res-revision .res-datos { padding: var(--vg-e-4); background: var(--vg-superficie); border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel);
+  box-shadow: var(--vg-sombra-1);
+}
 .res-revision__titulo { font-size: var(--vg-texto-lg); }
-.res-revision__pasajeros { list-style: none; display: flex; flex-direction: column; border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel); background: var(--vg-superficie); }
+.res-revision__pasajeros { list-style: none; display: flex; flex-direction: column; border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel); background: var(--vg-superficie);
+  box-shadow: var(--vg-sombra-1);
+}
 .res-revision__pasajeros li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--vg-e-1) var(--vg-e-4); padding: var(--vg-e-2) var(--vg-e-4); border-bottom: 1px solid var(--vg-borde); }
 .res-revision__pasajeros li:last-child { border-bottom: 0; }
 .res-revision__pasajeros .res-datos__aparte { display: inline; }
@@ -190,7 +203,9 @@
 .res-navegacion__botones { display: flex; gap: var(--vg-e-2); }
 .res-navegacion__salir { font-weight: var(--vg-peso-medio); }
 
-.res-lateral { position: sticky; top: calc(var(--vg-topbar) + var(--vg-e-6)); padding: var(--vg-e-5); background: var(--vg-superficie); border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel); }
+.res-lateral { position: sticky; top: calc(var(--vg-topbar) + var(--vg-e-6)); padding: var(--vg-e-5); background: var(--vg-superficie); border: 1px solid var(--vg-borde); border-radius: var(--vg-r-panel);
+  box-shadow: var(--vg-sombra-1);
+}
 .res-lateral__titulo { font-size: var(--vg-texto-lg); margin-bottom: var(--vg-e-3); }
 .res-lateral__lista { display: flex; flex-direction: column; gap: var(--vg-e-3); margin: 0; }
 .res-lateral__lista dt { font-size: var(--vg-texto-sm); color: var(--vg-tinta-2); }

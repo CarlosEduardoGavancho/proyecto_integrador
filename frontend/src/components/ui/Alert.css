@@ -3,6 +3,7 @@
   border: 1px solid;
   border-left-width: 4px;
   border-radius: var(--vg-r-control);
+  border-left-color: currentColor;
   font-size: var(--vg-texto-sm);
   line-height: 1.45;
 }

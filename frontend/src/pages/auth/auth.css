@@ -1,4 +1,4 @@
-.aut-titulo { font-size: var(--vg-texto-xl); margin-bottom: var(--vg-e-5); }
+.aut-titulo { font-size: var(--vg-texto-2xl); letter-spacing: -0.02em; margin-bottom: var(--vg-e-6); }
 .aut-formulario { display: flex; flex-direction: column; gap: var(--vg-e-4); }
 .aut-enviar { width: 100%; margin-top: var(--vg-e-1); }
 .aut-pie { margin-top: var(--vg-e-6); padding-top: var(--vg-e-4); border-top: 1px solid var(--vg-borde); color: var(--vg-tinta-2); font-size: var(--vg-texto-sm); }
